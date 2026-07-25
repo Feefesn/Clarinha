@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Clarinha's Personal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root{
+  --bg: #16131A;
+  --surface: #211D28;
+  --primary: #E893AC;
+  --primary-dark: #F0A8BF;
+  --primary-light: #3A2A35;
+  --secondary: #B79CE0;
+  --accent: #F0B87A;
+  --success: #8FCBA0;
+  --success-light: #24352A;
+  --text: #F1E9EE;
+  --text-muted: #9C8FA0;
+  --border: #332C3B;
+  --danger: #E88B96;
+}
+
+*{ box-sizing: border-box; }
+
+html,body{
+  margin:0;
+  padding:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app{
+  max-width: 460px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 84px;
+  background:
+    radial-gradient(circle at 90% -5%, rgba(232,147,172,0.16) 0%, transparent 40%),
+    radial-gradient(circle at -10% 10%, rgba(183,156,224,0.14) 0%, transparent 35%),
+    var(--bg);
+}
+
+.header{
+  padding: 22px 20px 16px;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  box-shadow: 0 4px 10px rgba(169,93,114,0.25);
+}
+.brand-name{
+  font-family:'Fredoka', sans-serif;
+  font-size: 19px;
+  font-weight:600;
+  color: var(--primary-dark);
+  line-height:1.1;
+}
+.brand-name span{
+  display:block;
+  font-family:'Nunito',sans-serif;
+  font-weight:700;
+  font-size:11px;
+  color: var(--text-muted);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+.streak-badge{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background: var(--surface);
+  border:1px solid var(--border);
+  padding:7px 12px;
+  border-radius:100px;
+  font-weight:800;
+  font-size:13px;
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.screen{ padding: 4px 20px 20px; animation: fadeIn .25s ease; }
+@keyframes fadeIn{ from{opacity:0; transform: translateY(4px);} to{opacity:1; transform:none;} }
+
+.section-title{
+  font-family:'Fredoka', sans-serif;
+  font-size: 22px;
+  font-weight:600;
+  margin: 6px 0 14px;
+  color: var(--text);
+}
+.section-sub{
+  color: var(--text-muted);
+  font-size:14px;
+  margin:-8px 0 16px;
+}
+
+.card{
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 14px rgba(169,93,114,0.06);
+}
+.card + .card{ margin-top:12px; }
+
+.xp-bar{
+  height:12px;
+  border-radius:100px;
+  background: var(--bg);
+  overflow:hidden;
+}
+.xp-bar-fill{
+  height:100%;
+  border-radius:100px;
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  transition: width .3s ease;
+}
+.xp-bar-fill.goal-done{ background: linear-gradient(90deg, var(--success), #7FD99A); }
+
+.achv-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+}
+.achv-card{
+  background: var(--bg);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:12px 10px;
+  text-align:center;
+  opacity:0.55;
+}
+.achv-card.unlocked{
+  opacity:1;
+  border-color: var(--secondary);
+  background: var(--primary-light);
+}
+.achv-emoji{ font-size:26px; margin-bottom:4px; }
+.achv-title{ font-weight:800; font-size:12.5px; color:var(--text); margin-bottom:2px; }
+.achv-desc{ font-size:10.5px; color:var(--text-muted); font-weight:600; line-height:1.3; }
+
+.spotify-bar{
+  position:fixed;
+  left:0; right:0;
+  bottom: 82px;
+  max-width:420px;
+  margin:0 auto;
+  background: var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:16px;
+  padding:10px 12px;
+  z-index:115;
+  opacity:0;
+  transform: translateY(10px);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events:none;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.spotify-bar.show{ opacity:1; transform:none; pointer-events:auto; }
+.spotify-art{ width:40px; height:40px; border-radius:8px; object-fit:cover; flex-shrink:0; background:var(--bg); }
+.spotify-info{ flex:1; min-width:0; }
+.spotify-track{ font-weight:800; font-size:12.5px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.spotify-artist{ font-size:11px; color:var(--text-muted); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.spotify-controls{ display:flex; align-items:center; gap:4px; flex-shrink:0; }
+.spotify-btn{
+  background:var(--bg); border:1px solid var(--border); color:var(--text);
+  width:30px; height:30px; border-radius:9px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; font-size:13px;
+}
+.spotify-btn-play{ background:var(--secondary); border-color:var(--secondary); color:#241820; }
+.spotify-search-btn{
+  background:var(--bg); border:1px solid var(--border); color:var(--text-muted);
+  width:26px; height:26px; border-radius:8px; cursor:pointer; font-size:12px;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.spotify-result{
+  display:flex; align-items:center; gap:10px; padding:8px 2px; border-bottom:1px solid var(--border);
+}
+.spotify-result:last-child{ border-bottom:none; }
+.spotify-result img{ width:36px; height:36px; border-radius:7px; object-fit:cover; flex-shrink:0; background:var(--bg); }
+.spotify-result-info{ flex:1; min-width:0; }
+.spotify-result-title{ font-weight:800; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.spotify-result-artist{ font-size:11px; color:var(--text-muted); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+.stats-row{
+  display:flex;
+  gap:12px;
+  margin-bottom: 16px;
+}
+.stat-box{
+  flex:1;
+  background: var(--surface);
+  border-radius:16px;
+  padding:14px 12px;
+  text-align:center;
+  border:1px solid var(--border);
+}
+.stat-num{
+  font-family:'Fredoka',sans-serif;
+  font-size:24px;
+  font-weight:600;
+  color: var(--primary-dark);
+}
+.stat-label{
+  font-size:11.5px;
+  color: var(--text-muted);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+  margin-top:2px;
+}
+
+.btn{
+  border:none;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  font-weight:800;
+  border-radius: 14px;
+  padding: 15px 20px;
+  font-size:15.5px;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:active{ transform: scale(0.97); }
+.btn-primary{
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color:#241820;
+  width:100%;
+  box-shadow: 0 6px 16px rgba(232,147,172,0.22);
+}
+.btn-secondary{
+  background: var(--surface);
+  color: var(--primary-dark);
+  border: 2px solid var(--primary-light);
+  width:100%;
+}
+.btn-ghost{
+  background:transparent;
+  color: var(--text-muted);
+  font-weight:700;
+  padding: 10px 14px;
+}
+.btn-danger-ghost{
+  background:transparent;
+  color: var(--danger);
+  font-weight:700;
+  padding:10px 14px;
+}
+.btn-sm{
+  padding: 9px 14px;
+  font-size:13.5px;
+  border-radius:10px;
+}
+.btn-block-row{ display:flex; gap:10px; }
+
+.empty-state{
+  text-align:center;
+  padding: 34px 16px;
+  color: var(--text-muted);
+}
+.empty-state .emoji{ font-size:34px; display:block; margin-bottom:10px; }
+
+.list-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 4px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+}
+.list-item:last-child{ border-bottom:none; }
+.li-title{ font-weight:800; font-size:15px; }
+.li-sub{ font-size:12.5px; color:var(--text-muted); margin-top:2px; }
+.chev{ color: var(--text-muted); font-size:18px; }
+
+.routine-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.routine-dot{
+  width:10px;height:10px;border-radius:50%;
+  background: var(--secondary);
+  flex-shrink:0;
+}
+.routine-name{ font-weight:800; font-size:15.5px; }
+.routine-meta{ font-size:12.5px; color:var(--text-muted); margin-top:2px;}
+
+.tabbar{
+  position:fixed;
+  bottom:0; left:0; right:0;
+  max-width:460px;
+  margin:0 auto;
+  background: rgba(33,29,40,0.92);
+  backdrop-filter: blur(10px);
+  border-top:1px solid var(--border);
+  display:flex;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  z-index: 50;
+}
+.tab{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  padding:6px 0;
+  color: var(--text-muted);
+  cursor:pointer;
+  border-radius:12px;
+  font-size:10.5px;
+  font-weight:800;
+}
+.tab.active{ color: var(--primary-dark); }
+.tab svg{ width:22px; height:22px; }
+
+input, select{
+  font-family:'Nunito',sans-serif;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding: 11px 13px;
+  font-size:15px;
+  width:100%;
+  background: var(--bg);
+  color: var(--text);
+  font-weight:700;
+}
+input:focus, select:focus{
+  outline:none;
+  border-color: var(--primary);
+}
+label{
+  font-size:12.5px;
+  font-weight:800;
+  color: var(--text-muted);
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+  display:block;
+  margin: 12px 0 6px;
+}
+label:first-child{ margin-top:0; }
+
+.exercise-tag-list{ display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+.exercise-tag{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background: var(--bg);
+  border:1.5px solid var(--border);
+  padding:10px 12px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:14px;
+}
+.remove-x{
+  color: var(--danger);
+  cursor:pointer;
+  font-weight:800;
+  padding: 2px 6px;
+}
+
+.overlay{
+  position:fixed; inset:0;
+  background: var(--bg);
+  max-width:460px;
+  margin:0 auto;
+  z-index: 100;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+}
+.overlay-header{
+  position:sticky; top:0;
+  background: rgba(22,19,26,0.95);
+  backdrop-filter:blur(8px);
+  padding:18px 20px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  z-index: 5;
+}
+.overlay-title{
+  font-family:'Fredoka',sans-serif;
+  font-weight:600;
+  font-size:18px;
+}
+.icon-btn{
+  width:36px;height:36px;
+  border-radius:10px;
+  border:none;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size:18px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.ex-block{
+  background: var(--surface);
+  border-radius:16px;
+  padding:14px;
+  border:1px solid var(--border);
+  margin: 0 20px 14px;
+}
+.ex-block-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.ex-block-name{ font-weight:800; font-size:16px; color:var(--primary-dark); }
+.set-row{
+  display:grid;
+  grid-template-columns: 22px 1fr 1fr 36px 30px;
+  gap:6px;
+  align-items:center;
+  margin-bottom:8px;
+}
+.set-num{
+  font-weight:800;
+  color: var(--text-muted);
+  text-align:center;
+  font-size:13px;
+}
+.set-input{
+  padding:9px 6px;
+  text-align:center;
+  font-weight:800;
+}
+.set-rpe-input{
+  padding:9px 2px;
+  text-align:center;
+  font-weight:800;
+  font-size:12px;
+}
+.set-check{
+  width:30px;height:32px;
+  border-radius:9px;
+  border:1.5px solid var(--border);
+  background:var(--surface);
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;
+  color: transparent;
+}
+.set-check.done{
+  background: var(--success);
+  border-color: var(--success);
+  color: #1A2A20;
+}
+.set-cols-label{
+  display:grid;
+  grid-template-columns: 22px 1fr 1fr 36px 30px;
+  gap:6px;
+  font-size:10px;
+  font-weight:800;
+  color:var(--text-muted);
+  text-transform:uppercase;
+  margin-bottom:6px;
+  padding: 0 2px;
+}
+.add-set-link{
+  color: var(--secondary);
+  font-weight:800;
+  font-size:13.5px;
+  cursor:pointer;
+  padding:6px 2px;
+  display:inline-block;
+}
+.finish-bar{
+  position:sticky;
+  bottom:0;
+  padding:14px 20px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--bg) 60%, transparent);
+}
+
+.pill-row{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+.pill{
+  background: var(--surface);
+  border:1.5px solid var(--border);
+  padding:9px 14px;
+  border-radius:100px;
+  font-weight:800;
+  font-size:13.5px;
+  cursor:pointer;
+  color: var(--text-muted);
+}
+.pill.active{
+  background: var(--primary);
+  border-color: var(--primary);
+  color:#241820;
+}
+
+.bar-chart{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  height:120px;
+  margin: 10px 0 4px;
+  padding: 0 2px;
+}
+.bar-col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.bar{
+  width:100%;
+  max-width:28px;
+  background: linear-gradient(180deg, var(--secondary), var(--primary));
+  border-radius:6px 6px 3px 3px;
+  min-height:4px;
+}
+.bar-val{ font-size:10px; font-weight:800; color:var(--text-muted); margin-bottom:4px; }
+.bar-date{ font-size:9.5px; color:var(--text-muted); margin-top:5px; font-weight:700; }
+
+.loading-wrap{
+  display:flex; align-items:center; justify-content:center;
+  min-height:100vh; color:var(--text-muted); font-weight:700;
+}
+
+.toast{
+  position:fixed;
+  bottom:100px; left:50%; transform:translateX(-50%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding:10px 18px;
+  border-radius:100px;
+  font-weight:700;
+  font-size:13.5px;
+  z-index:200;
+  opacity:0;
+  transition: opacity .25s ease;
+  pointer-events:none;
+  white-space:nowrap;
+}
+.toast.show{ opacity:1; }
+
+.modal-backdrop{
+  position:fixed; inset:0;
+  background: rgba(74,59,59,0.35);
+  z-index:150;
+  display:flex;
+  align-items:flex-end;
+  max-width:460px;
+  margin:0 auto;
+}
+.modal-sheet{
+  background: var(--surface);
+  width:100%;
+  border-radius: 20px 20px 0 0;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  animation: slideUp .2s ease;
+}
+@keyframes slideUp{ from{ transform:translateY(20px); opacity:0;} to{transform:none; opacity:1;} }
+.modal-sheet h3{
+  font-family:'Fredoka',sans-serif;
+  margin:0 0 14px;
+  font-size:18px;
+}
+
+.overlay-stats{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding: 10px 20px 2px;
+}
+.ov-stat{ font-weight:900; font-size:15px; color:var(--text); line-height:1.1; }
+.ov-stat-label{
+  font-size:9.5px; color:var(--text-muted); text-transform:uppercase;
+  letter-spacing:0.03em; font-weight:800; margin-top:2px;
+}
+
+.ex-last-time{
+  font-size:11.5px;
+  color: var(--text-muted);
+  font-weight:700;
+  margin-top:1px;
+}
+.ex-last-time-tap{ cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px; }
+
+.rest-bar{
+  position:fixed;
+  left:0; right:0;
+  bottom: 82px;
+  max-width:420px;
+  margin:0 auto;
+  background: var(--surface);
+  border:1.5px solid var(--secondary);
+  border-radius:16px;
+  padding:11px 14px;
+  z-index:120;
+  opacity:0;
+  transform: translateY(10px);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events:none;
+  overflow:hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.rest-bar.show{ opacity:1; transform:none; pointer-events:auto; }
+.rest-bar.alarm{ animation: restFlash 0.7s ease-in-out infinite; border-color: var(--danger); }
+@keyframes restFlash{
+  0%,100%{ box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+  50%{ box-shadow: 0 0 0 4px var(--danger), 0 8px 20px rgba(0,0,0,0.25); }
+}
+.rest-bar-fill{
+  position:absolute; left:0; top:0; bottom:0;
+  background: rgba(183,156,224,0.20);
+  transition: width 1s linear;
+}
+.rest-bar-content{
+  position:relative;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.rest-bar-time{ font-weight:900; font-size:16px; color:var(--secondary); white-space:nowrap; }
+.rest-bar-actions{ display:flex; gap:6px; }
+.rest-btn{
+  background:var(--bg); border:1px solid var(--border); color:var(--text);
+  font-weight:800; font-size:11.5px; padding:7px 9px; border-radius:9px; cursor:pointer;
+}
+.rest-btn-skip{ color: var(--danger); }
+
+.stat-num-sm{ font-size:17px !important; }
+
+.exercise-library-list{ max-height:52vh; overflow-y:auto; }
+
+.set-num{ cursor:pointer; }
+.set-type-warmup{ color: var(--accent) !important; }
+.set-type-drop{ color: var(--secondary) !important; }
+.set-type-failure{ color: var(--danger) !important; }
+
+.ex-note-input{
+  margin-top:8px;
+  font-size:12.5px;
+  font-weight:600;
+  padding:8px 10px;
+}
+.workout-note-input{
+  width:100%;
+  resize:vertical;
+  font-family:'Nunito',sans-serif;
+  font-weight:700;
+  font-size:13.5px;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:9px 11px;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.superset-tag{
+  background: var(--bg);
+  border:1.5px solid var(--border);
+  color: var(--text-muted);
+  font-size:11px;
+  font-weight:800;
+  padding:5px 9px;
+  border-radius:100px;
+  cursor:pointer;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.superset-tag.active{ background: var(--secondary); border-color: var(--secondary); color:#241820; }
+.superset-chip{
+  font-size:10.5px;
+  font-weight:800;
+  color: var(--secondary);
+  background: var(--primary-light);
+  padding:2px 7px;
+  border-radius:100px;
+}
+
+.cal-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.cal-title{ font-family:'Fredoka',sans-serif; font-weight:600; font-size:15px; }
+.cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+.cal-dow{ margin-bottom:4px; }
+.cal-dow-cell{ text-align:center; font-size:9.5px; font-weight:800; color:var(--text-muted); }
+.cal-cell{
+  aspect-ratio:1;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:8px;
+  font-size:11.5px; font-weight:700;
+  color: var(--text-muted);
+  cursor:pointer;
+  background: var(--bg);
+}
+.cal-cell.empty{ visibility:hidden; cursor:default; }
+.cal-cell.trained{ background: var(--primary); color:#241820; font-weight:900; }
+.cal-cell.today{ box-shadow: inset 0 0 0 1.5px var(--secondary); }
+
+.ex-photo-thumb{
+  width:40px; height:40px;
+  border-radius:12px;
+  background-color: var(--bg);
+  background-size:cover;
+  background-position:center;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+  cursor:pointer;
+  border:1.5px dashed var(--border);
+}
+.ex-photo-thumb.has-photo{ border-style:solid; border-color:var(--border); }
+.ex-photo-thumb-sm{ width:34px; height:34px; border-radius:10px; font-size:13px; }
+.ex-photo-thumb-lg{ width:56px; height:56px; border-radius:14px; font-size:20px; }
+</style>
+</head>
+<body>
+<div id="app"><div class="loading-wrap">carregando... 🌸</div></div>
+<div id="toast" class="toast"></div>
+<div id="restTimerBar" class="rest-bar"></div>
+<input type="file" id="photoUploadInput" accept="image/*" style="display:none;" onchange="handlePhotoFileSelected(this)">
+<div id="spotifyMiniPlayer" class="spotify-bar"></div>
+
+<script>
+// 👉 depois de colocar o backend no ar (veja o README), troque a URL abaixo
+// pela URL real, ex: 'https://clarinha-api.onrender.com'
+const API_BASE_URL = 'http://localhost:5000';
+
+let data = { routines: [], history: [], bodyweight: [], measurements: [], exercisePhotos: {}, settings: { weeklyGoal: 4 } };
+let activeWorkout = null; // {routineId, routineName, exercises:[{name, note, supersetGroup, sets:[{weight,reps,done,type}]}], startedAt, note}
+let currentTab = 'home';
+let progressExercise = null;
+let measurementField = 'arm';
+let calendarCursor = new Date(); calendarCursor.setDate(1);
+let modal = null; // {type, ...}
+
+let restTimer = null; // {total, remaining, tickId}
+let restDefaultSeconds = 90;
+let durationTickId = null;
+let sessionPRs = new Set();
+
+const SET_TYPES = ['normal','warmup','drop','failure'];
+const SUPERSET_LETTERS = ['A','B','C','D','E','F'];
+const SUPERSET_COLORS = { A:'#F0A8BF', B:'#B79CE0', C:'#F0B87A', D:'#8FCBA0', E:'#89C2E8', F:'#E88B96' };
+const MEASUREMENT_FIELDS = { arm:'Braço', chest:'Peito', waist:'Cintura', hip:'Quadril', thigh:'Coxa', calf:'Panturrilha' };
+
+// ---------- SPOTIFY ----------
+const SPOTIFY_REDIRECT_URI = window.location.origin + '/';
+const SPOTIFY_SCOPES = 'user-read-playback-state user-modify-playback-state user-read-currently-playing';
+let spotifyAccessToken = null;
+let spotifyTokenExpiry = 0;
+let spotifyPollId = null;
+
+const EXERCISE_LIBRARY = {
+  'Peito': ['Supino reto com barra','Supino reto com halteres','Supino inclinado com halteres','Crucifixo com halteres','Crossover no cabo','Peck deck','Flexão de braço'],
+  'Costas': ['Puxada frontal','Remada baixa (cabo)','Remada curvada com barra','Remada unilateral com halter','Barra fixa (pull-up)','Pulldown','Levantamento terra'],
+  'Pernas': ['Agachamento livre','Agachamento no smith','Leg press','Cadeira extensora','Cadeira flexora','Afundo com halteres','Stiff com barra','Panturrilha em pé'],
+  'Ombros': ['Desenvolvimento com halteres','Desenvolvimento militar com barra','Elevação lateral','Elevação frontal','Remada alta','Crucifixo inverso'],
+  'Bíceps': ['Rosca direta com barra','Rosca alternada com halteres','Rosca martelo','Rosca scott','Rosca concentrada'],
+  'Tríceps': ['Tríceps corda no cabo','Tríceps testa com barra','Tríceps francês','Mergulho no banco','Tríceps coice com halter'],
+  'Abdômen': ['Abdominal reto','Abdominal infra','Prancha','Elevação de pernas','Abdominal oblíquo','Abdominal na polia'],
+  'Glúteos': ['Elevação pélvica (hip thrust)','Cadeira abdutora','Agachamento sumô','Coice no cabo','Passada (afundo)'],
+  'Cardio': ['Esteira','Bicicleta ergométrica','Corda','Elíptico','HIIT']
+};
+
+const ICONS = {
+  home: '<path d="M4 11.5 12 4l8 7.5" /><path d="M6 10v9a1 1 0 0 0 1 1h4v-6h2v6h4a1 1 0 0 0 1-1v-9"/>',
+  routines: '<rect x="4" y="5" width="16" height="3.2" rx="1"/><rect x="4" y="10.4" width="16" height="3.2" rx="1"/><rect x="4" y="15.8" width="16" height="3.2" rx="1"/>',
+  history: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.6"/><path d="M9 2.5h6"/>',
+  progress: '<path d="M4 19V10"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M4 19h16"/>'
+};
+
+function svgIcon(name){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+}
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function showToast(msg, duration){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=> t.classList.remove('show'), duration || 1800);
+}
+
+async function api(path, options){
+  const res = await fetch(API_BASE_URL + path, {
+    headers: { 'Content-Type': 'application/json' },
+    ...options
+  });
+  if(!res.ok){
+    const body = await res.json().catch(()=>({}));
+    throw new Error(body.error || `Erro ${res.status}`);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+async function loadData(){
+  try{
+    const [routines, history, bodyweight, measurements, exercisePhotos, settings] = await Promise.all([
+      api('/api/routines'),
+      api('/api/history'),
+      api('/api/bodyweight'),
+      api('/api/measurements'),
+      api('/api/exercise-photos'),
+      api('/api/settings')
+    ]);
+    data.routines = routines || [];
+    data.history = history || [];
+    data.bodyweight = bodyweight || [];
+    data.measurements = measurements || [];
+    data.exercisePhotos = exercisePhotos || {};
+    data.settings = settings || { weeklyGoal: 4 };
+  }catch(e){
+    showToast('Sem conexão com o backend — confira a API_BASE_URL');
+  }
+  try{
+    const active = await api('/api/active');
+    if(active) activeWorkout = active;
+  }catch(e){ /* ignore, keep no active workout */ }
+}
+
+async function saveActive(){
+  try{
+    await api('/api/active', { method:'PUT', body: JSON.stringify(activeWorkout || null) });
+  }catch(e){ /* non critical, keep working locally */ }
+}
+
+// ---------- date helpers ----------
+function fmtDate(iso){
+  const d = new Date(iso);
+  const dias = ['dom','seg','ter','qua','qui','sex','sáb'];
+  const meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  return `${dias[d.getDay()]}, ${d.getDate()} ${meses[d.getMonth()]}`;
+}
+function isSameDay(a,b){
+  const da = new Date(a), db = new Date(b);
+  return da.getFullYear()===db.getFullYear() && da.getMonth()===db.getMonth() && da.getDate()===db.getDate();
+}
+function startOfWeek(){
+  const d = new Date();
+  const day = d.getDay();
+  const diff = (day===0? -6 : 1) - day;
+  d.setDate(d.getDate()+diff);
+  d.setHours(0,0,0,0);
+  return d;
+}
+function weeklyCount(){
+  const sow = startOfWeek();
+  return data.history.filter(h => new Date(h.date) >= sow).length;
+}
+function workoutVolume(exercises){
+  let v = 0;
+  exercises.forEach(ex => (ex.sets||[]).forEach(s=>{
+    const w = parseFloat(s.weight)||0, r = parseFloat(s.reps)||0;
+    v += w*r;
+  }));
+  return Math.round(v);
+}
+function weeklyVolume(){
+  const sow = startOfWeek();
+  return Math.round(data.history.filter(h => new Date(h.date) >= sow)
+    .reduce((sum,h)=> sum + (h.volume!=null ? h.volume : workoutVolume(h.exercises)), 0));
+}
+function fmtDuration(totalSec){
+  totalSec = Math.max(0, Math.round(totalSec||0));
+  const h = Math.floor(totalSec/3600);
+  const m = Math.floor((totalSec%3600)/60);
+  const s = totalSec%60;
+  if(h>0) return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  return `${m}:${String(s).padStart(2,'0')}`;
+}
+function fmtDurationShort(totalSec){
+  if(!totalSec) return null;
+  const m = Math.round(totalSec/60);
+  if(m<60) return `${m}min`;
+  const h = Math.floor(m/60), mm = m%60;
+  return `${h}h${mm? ' '+mm+'min':''}`;
+}
+function lastTimeSets(name){
+  const sorted = [...data.history].sort((a,b)=> new Date(b.date)-new Date(a.date));
+  for(const h of sorted){
+    const ex = h.exercises.find(e => e.name.toLowerCase()===name.toLowerCase());
+    if(ex && ex.sets && ex.sets.length) return ex.sets;
+  }
+  return null;
+}
+function lastTimeText(name){
+  const sets = lastTimeSets(name);
+  if(!sets) return null;
+  return sets.map(s => `${s.weight||0}kg×${s.reps||0}`).join(', ');
+}
+function copyLastTime(exIdx){
+  const ex = activeWorkout.exercises[exIdx];
+  const last = lastTimeSets(ex.name);
+  if(!last) return;
+  ex.sets.forEach((s,i)=>{
+    if(last[i]){
+      s.weight = last[i].weight;
+      s.reps = last[i].reps;
+    }
+  });
+  saveActive();
+  render();
+  showToast('Preenchido com os valores da última vez 📋');
+}
+window.copyLastTime = copyLastTime;
+
+function computeStreak(){
+  if(data.history.length===0) return 0;
+  const days = [...new Set(data.history.map(h => new Date(h.date).toDateString()))]
+    .map(s => new Date(s)).sort((a,b)=>b-a);
+  let streak = 0;
+  let cursor = new Date(); cursor.setHours(0,0,0,0);
+  for(let i=0;i<days.length;i++){
+    const diff = Math.round((cursor - days[i]) / 86400000);
+    if(diff===0 || diff===1){
+      streak++;
+      cursor = new Date(days[i]);
+    } else if(diff>1){
+      break;
+    }
+  }
+  return streak;
+}
+
+// ---------- SISTEMA DE INCENTIVO ----------
+function xpForWorkout(h){
+  const sets = h.exercises.reduce((a,e)=>a+e.sets.length,0);
+  const vol = h.volume!=null ? h.volume : workoutVolume(h.exercises);
+  return 20 + sets*4 + Math.round(vol/25);
+}
+function totalXP(){
+  return data.history.reduce((sum,h)=> sum + xpForWorkout(h), 0);
+}
+function levelInfo(xp){
+  let level = 1;
+  let remaining = xp;
+  let need = 150;
+  while(remaining >= need){
+    remaining -= need;
+    level++;
+    need += 60;
+  }
+  return { level, xpInLevel: remaining, xpNeeded: need };
+}
+
+function weeklyGoal(){
+  return data.settings.weeklyGoal || 4;
+}
+
+async function updateWeeklyGoal(delta){
+  const current = weeklyGoal();
+  const next = Math.max(1, Math.min(14, current+delta));
+  if(next===current) return;
+  data.settings.weeklyGoal = next;
+  render();
+  try{
+    await api('/api/settings', { method:'PUT', body: JSON.stringify({ weeklyGoal: next }) });
+  }catch(e){
+    showToast('Não consegui salvar a meta no servidor 😕');
+  }
+}
+window.updateWeeklyGoal = updateWeeklyGoal;
+
+const ACHIEVEMENTS = [
+  { id:'first_workout', emoji:'🎉', title:'Primeiro treino', desc:'Complete seu primeiro treino', check: () => data.history.length>=1 },
+  { id:'10_workouts', emoji:'🥉', title:'10 treinos', desc:'Complete 10 treinos no total', check: () => data.history.length>=10 },
+  { id:'50_workouts', emoji:'🥈', title:'50 treinos', desc:'Complete 50 treinos no total', check: () => data.history.length>=50 },
+  { id:'100_workouts', emoji:'🥇', title:'100 treinos', desc:'Complete 100 treinos no total', check: () => data.history.length>=100 },
+  { id:'streak_7', emoji:'🔥', title:'Semana de fogo', desc:'7 dias seguidos treinando', check: () => computeStreak()>=7 },
+  { id:'streak_30', emoji:'🌋', title:'Mês imparável', desc:'30 dias seguidos treinando', check: () => computeStreak()>=30 },
+  { id:'pr_100', emoji:'💯', title:'Clube dos 100kg', desc:'Levante 100kg ou mais numa série', check: () => data.history.some(h=>h.exercises.some(e=>e.sets.some(s=>(parseFloat(s.weight)||0)>=100))) },
+  { id:'volume_10k', emoji:'🏋️', title:'10 toneladas', desc:'Mais de 10.000kg de volume num treino só', check: () => data.history.some(h=> (h.volume!=null? h.volume : workoutVolume(h.exercises)) >= 10000) },
+  { id:'consistent_month', emoji:'📅', title:'Mês consistente', desc:'12 treinos ou mais nos últimos 30 dias', check: () => { const cutoff=new Date(); cutoff.setDate(cutoff.getDate()-30); return data.history.filter(h=>new Date(h.date)>=cutoff).length>=12; } },
+  { id:'level_5', emoji:'⭐', title:'Nível 5', desc:'Alcance o nível 5', check: () => levelInfo(totalXP()).level>=5 },
+  { id:'level_10', emoji:'🌟', title:'Nível 10', desc:'Alcance o nível 10', check: () => levelInfo(totalXP()).level>=10 },
+  { id:'bodyweight_log', emoji:'⚖️', title:'Controle em dia', desc:'Registre seu peso corporal 5 vezes', check: () => data.bodyweight.length>=5 },
+  { id:'measurements_log', emoji:'📏', title:'Bem medido', desc:'Registre suas medidas 3 vezes', check: () => data.measurements.length>=3 }
+];
+
+function unlockedAchievements(){
+  return ACHIEVEMENTS.filter(a => a.check());
+}
+
+// ---------- SPOTIFY: PKCE AUTH ----------
+function spotifyGenerateRandomString(length){
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  let text = '';
+  for(let i=0;i<length;i++) text += chars.charAt(Math.floor(Math.random()*chars.length));
+  return text;
+}
+async function spotifySha256(plain){
+  const data = new TextEncoder().encode(plain);
+  return await window.crypto.subtle.digest('SHA-256', data);
+}
+function spotifyBase64UrlEncode(buffer){
+  let str = '';
+  const bytes = new Uint8Array(buffer);
+  for(let i=0;i<bytes.byteLength;i++) str += String.fromCharCode(bytes[i]);
+  return btoa(str).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+async function connectSpotify(){
+  const clientIdEl = document.getElementById('spotifyClientIdInput');
+  const clientId = clientIdEl ? clientIdEl.value.trim() : '';
+  if(!clientId){ showToast('Cola o Client ID do seu app Spotify primeiro'); return; }
+  localStorage.setItem('spotify_client_id', clientId);
+  const verifier = spotifyGenerateRandomString(64);
+  localStorage.setItem('spotify_verifier', verifier);
+  const hashed = await spotifySha256(verifier);
+  const challenge = spotifyBase64UrlEncode(hashed);
+  const params = new URLSearchParams({
+    response_type: 'code',
+    client_id: clientId,
+    scope: SPOTIFY_SCOPES,
+    code_challenge_method: 'S256',
+    code_challenge: challenge,
+    redirect_uri: SPOTIFY_REDIRECT_URI
+  });
+  window.location = 'https://accounts.spotify.com/authorize?' + params.toString();
+}
+window.connectSpotify = connectSpotify;
+
+async function handleSpotifyRedirect(){
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  if(!code) return;
+  const verifier = localStorage.getItem('spotify_verifier');
+  const clientId = localStorage.getItem('spotify_client_id');
+  if(!verifier || !clientId) return;
+  try{
+    const body = new URLSearchParams({
+      grant_type: 'authorization_code',
+      code,
+      redirect_uri: SPOTIFY_REDIRECT_URI,
+      client_id: clientId,
+      code_verifier: verifier
+    });
+    const res = await fetch('https://accounts.spotify.com/api/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body
+    });
+    const tokenData = await res.json();
+    if(tokenData.access_token){
+      spotifyAccessToken = tokenData.access_token;
+      spotifyTokenExpiry = Date.now() + tokenData.expires_in*1000;
+      if(tokenData.refresh_token){
+        data.settings.spotifyRefreshToken = tokenData.refresh_token;
+        data.settings.spotifyClientId = clientId;
+        await api('/api/settings', { method:'PUT', body: JSON.stringify({ spotifyRefreshToken: tokenData.refresh_token, spotifyClientId: clientId }) });
+      }
+      showToast('Spotify conectado! 🎧');
+    }
+  }catch(e){
+    showToast('Não consegui conectar ao Spotify 😕');
+  }
+  window.history.replaceState({}, '', SPOTIFY_REDIRECT_URI);
+}
+
+function spotifyConnected(){
+  return !!(data.settings && data.settings.spotifyRefreshToken);
+}
+
+async function disconnectSpotify(){
+  data.settings.spotifyRefreshToken = undefined;
+  spotifyAccessToken = null;
+  try{
+    await api('/api/settings', { method:'PUT', body: JSON.stringify({ spotifyRefreshToken: null }) });
+  }catch(e){}
+  modal = null;
+  render();
+  showToast('Spotify desconectado');
+}
+window.disconnectSpotify = disconnectSpotify;
+
+async function refreshSpotifyToken(){
+  const refreshToken = data.settings.spotifyRefreshToken;
+  const clientId = data.settings.spotifyClientId || localStorage.getItem('spotify_client_id');
+  if(!refreshToken || !clientId) return false;
+  try{
+    const body = new URLSearchParams({ grant_type:'refresh_token', refresh_token: refreshToken, client_id: clientId });
+    const res = await fetch('https://accounts.spotify.com/api/token', {
+      method:'POST',
+      headers: { 'Content-Type':'application/x-www-form-urlencoded' },
+      body
+    });
+    const tokenData = await res.json();
+    if(tokenData.access_token){
+      spotifyAccessToken = tokenData.access_token;
+      spotifyTokenExpiry = Date.now() + tokenData.expires_in*1000;
+      if(tokenData.refresh_token){
+        data.settings.spotifyRefreshToken = tokenData.refresh_token;
+        api('/api/settings', { method:'PUT', body: JSON.stringify({ spotifyRefreshToken: tokenData.refresh_token }) }).catch(()=>{});
+      }
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+
+async function ensureSpotifyToken(){
+  if(spotifyAccessToken && Date.now() < spotifyTokenExpiry-5000) return true;
+  return await refreshSpotifyToken();
+}
+
+async function spotifyFetch(path, options){
+  const ok = await ensureSpotifyToken();
+  if(!ok) return null;
+  try{
+    const res = await fetch('https://api.spotify.com/v1'+path, {
+      ...(options||{}),
+      headers: { 'Authorization': 'Bearer '+spotifyAccessToken, 'Content-Type':'application/json', ...((options&&options.headers)||{}) }
+    });
+    if(res.status===204) return {};
+    if(!res.ok) return null;
+    const text = await res.text();
+    return text ? JSON.parse(text) : {};
+  }catch(e){
+    return null;
+  }
+}
+
+async function spotifyPlayPause(){
+  const state = await spotifyFetch('/me/player');
+  if(state && state.is_playing){
+    await spotifyFetch('/me/player/pause', { method:'PUT' });
+  } else {
+    await spotifyFetch('/me/player/play', { method:'PUT' });
+  }
+  setTimeout(pollSpotify, 400);
+}
+window.spotifyPlayPause = spotifyPlayPause;
+
+async function spotifyNext(){
+  await spotifyFetch('/me/player/next', { method:'POST' });
+  setTimeout(pollSpotify, 500);
+}
+window.spotifyNext = spotifyNext;
+
+async function spotifyPrev(){
+  await spotifyFetch('/me/player/previous', { method:'POST' });
+  setTimeout(pollSpotify, 500);
+}
+window.spotifyPrev = spotifyPrev;
+
+async function spotifyQueueTrack(uri, name){
+  const result = await spotifyFetch('/me/player/queue?uri='+encodeURIComponent(uri), { method:'POST' });
+  if(result!==null){
+    showToast(`Adicionado à fila: ${name} 🎵`);
+  } else {
+    showToast('Não consegui adicionar — o Spotify precisa estar aberto e tocando em algum dispositivo');
+  }
+}
+window.spotifyQueueTrack = spotifyQueueTrack;
+
+async function spotifySearch(){
+  const input = document.getElementById('spotifySearchInput');
+  const resultsEl = document.getElementById('spotifySearchResults');
+  if(!input || !resultsEl) return;
+  const query = input.value.trim();
+  if(!query){ resultsEl.innerHTML = ''; return; }
+  resultsEl.innerHTML = `<div class="section-sub" style="margin:8px 0;">Buscando...</div>`;
+  const result = await spotifyFetch('/search?type=track&limit=8&q='+encodeURIComponent(query));
+  const tracks = result && result.tracks ? result.tracks.items : [];
+  if(tracks.length===0){
+    resultsEl.innerHTML = `<div class="section-sub" style="margin:8px 0;">Nada encontrado.</div>`;
+    return;
+  }
+  resultsEl.innerHTML = tracks.map(t=>{
+    const art = t.album && t.album.images && t.album.images.length ? t.album.images[t.album.images.length-1].url : '';
+    const artistNames = t.artists.map(a=>a.name).join(', ');
+    return `
+      <div class="spotify-result">
+        ${art ? `<img src="${art}" alt="">` : `<div class="spotify-art"></div>`}
+        <div class="spotify-result-info">
+          <div class="spotify-result-title">${escapeHtml(t.name)}</div>
+          <div class="spotify-result-artist">${escapeHtml(artistNames)}</div>
+        </div>
+        <button class="rest-btn" onclick="spotifyQueueTrack('${t.uri}', '${escapeHtml(t.name).replace(/'/g,"\\'")}')">+ Fila</button>
+      </div>
+    `;
+  }).join('');
+}
+window.spotifySearch = spotifySearch;
+
+function openSpotifySearch(){
+  modal = { type:'spotifySearch' };
+  render();
+}
+window.openSpotifySearch = openSpotifySearch;
+
+function openSpotifySetup(){
+  modal = { type:'spotifySetup' };
+  render();
+}
+window.openSpotifySetup = openSpotifySetup;
+
+async function pollSpotify(){
+  if(!activeWorkout || !spotifyConnected()){
+    clearInterval(spotifyPollId);
+    renderSpotifyBar(null);
+    return;
+  }
+  const track = await spotifyFetch('/me/player/currently-playing');
+  renderSpotifyBar(track);
+}
+
+function startSpotifyPolling(){
+  clearInterval(spotifyPollId);
+  if(!spotifyConnected()){ renderSpotifyBar(null); return; }
+  pollSpotify();
+  spotifyPollId = setInterval(pollSpotify, 6000);
+}
+
+function stopSpotifyPolling(){
+  clearInterval(spotifyPollId);
+  renderSpotifyBar(null);
+}
+
+function renderSpotifyBar(track){
+  const el = document.getElementById('spotifyMiniPlayer');
+  if(!el) return;
+  if(!track || !track.item){
+    el.classList.remove('show');
+    el.innerHTML = '';
+    return;
+  }
+  const t = track.item;
+  const images = t.album && t.album.images ? t.album.images : [];
+  const art = images.length ? images[images.length-1].url : '';
+  el.classList.add('show');
+  el.innerHTML = `
+    ${art ? `<img class="spotify-art" src="${art}" alt="">` : `<div class="spotify-art"></div>`}
+    <div class="spotify-info">
+      <div class="spotify-track">${escapeHtml(t.name)}</div>
+      <div class="spotify-artist">${escapeHtml(t.artists.map(a=>a.name).join(', '))}</div>
+    </div>
+    <button class="spotify-search-btn" onclick="openSpotifySearch()" title="Buscar música">🔍</button>
+    <div class="spotify-controls">
+      <button class="spotify-btn" onclick="spotifyPrev()">⏮</button>
+      <button class="spotify-btn spotify-btn-play" onclick="spotifyPlayPause()">${track.is_playing?'⏸':'▶️'}</button>
+      <button class="spotify-btn" onclick="spotifyNext()">⏭</button>
+    </div>
+  `;
+}
+
+// ---------- rendering ----------
+function render(){
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="header">
+      <div class="brand">
+        <div class="brand-mark">🌸</div>
+        <div class="brand-name">Clarinha's<span>Personal</span></div>
+      </div>
+      <div class="streak-badge">🔥 ${computeStreak()} ${computeStreak()===1?'dia':'dias'}</div>
+    </div>
+    <div id="screen" class="screen"></div>
+    <div class="tabbar">
+      ${tabBtn('home','Início')}
+      ${tabBtn('routines','Rotinas')}
+      ${tabBtn('history','Histórico')}
+      ${tabBtn('progress','Progresso')}
+    </div>
+  `;
+  renderScreen();
+  if(activeWorkout) renderActiveOverlay();
+  if(modal) renderModal();
+  if(modal && modal.type==='warmupCalc') recalcWarmup();
+}
+
+function tabBtn(key,label){
+  return `<div class="tab ${currentTab===key?'active':''}" onclick="setTab('${key}')">
+    ${svgIcon(key)}<span>${label}</span>
+  </div>`;
+}
+function setTab(t){ currentTab = t; render(); }
+window.setTab = setTab;
+
+function renderScreen(){
+  const el = document.getElementById('screen');
+  if(currentTab==='home') el.innerHTML = homeScreen();
+  else if(currentTab==='routines') el.innerHTML = routinesScreen();
+  else if(currentTab==='history') el.innerHTML = historyScreen();
+  else if(currentTab==='progress') el.innerHTML = progressScreen();
+}
+
+function greeting(){
+  const h = new Date().getHours();
+  if(h<12) return 'Bom dia, Clarinha! ☀️';
+  if(h<18) return 'Boa tarde, Clarinha! 💪';
+  return 'Boa noite, Clarinha! 🌙';
+}
+
+function homeScreen(){
+  const recent = [...data.history].sort((a,b)=> new Date(b.date)-new Date(a.date)).slice(0,3);
+  const lvl = levelInfo(totalXP());
+  const goal = weeklyGoal();
+  const done = weeklyCount();
+  const goalPct = Math.min(100, Math.round((done/goal)*100));
+  return `
+    <div class="section-title">${greeting()}</div>
+    <div class="section-sub">Bora manter o ritmo hoje?</div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <div style="font-weight:900; color:var(--primary-dark);">⭐ Nível ${lvl.level}</div>
+        <div class="li-sub" style="margin:0;">${lvl.xpInLevel}/${lvl.xpNeeded} XP</div>
+      </div>
+      <div class="xp-bar"><div class="xp-bar-fill" style="width:${Math.round((lvl.xpInLevel/lvl.xpNeeded)*100)}%;"></div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <div style="font-weight:900; color:var(--primary-dark);">🎯 Meta semanal</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="icon-btn" style="width:26px; height:26px; font-size:14px;" onclick="updateWeeklyGoal(-1)">−</button>
+          <div class="li-sub" style="margin:0;">${done}/${goal} treinos</div>
+          <button class="icon-btn" style="width:26px; height:26px; font-size:14px;" onclick="updateWeeklyGoal(1)">+</button>
+        </div>
+      </div>
+      <div class="xp-bar"><div class="xp-bar-fill ${done>=goal?'goal-done':''}" style="width:${goalPct}%;"></div></div>
+      ${done>=goal ? `<div class="li-sub" style="margin-top:6px; color:var(--success);">Meta batida essa semana! 🎉</div>` : ''}
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num">${weeklyCount()}</div><div class="stat-label">Essa semana</div></div>
+      <div class="stat-box"><div class="stat-num">${data.history.length}</div><div class="stat-label">Total treinos</div></div>
+      <div class="stat-box"><div class="stat-num stat-num-sm">${weeklyVolume().toLocaleString('pt-BR')}kg</div><div class="stat-label">Volume semana</div></div>
+    </div>
+    <button class="btn btn-primary" onclick="openStartPicker()">🏋️ Começar treino</button>
+    <div style="height:10px"></div>
+    <div class="btn-block-row">
+      <button class="btn btn-secondary" onclick="openWarmupCalc()" style="width:100%;">🔥 Calculadora de aquecimento</button>
+    </div>
+    <div style="height:10px"></div>
+    <div class="btn-block-row">
+      <button class="btn btn-secondary" onclick="openSpotifySetup()" style="width:100%;">${spotifyConnected()?'🎧 Spotify conectado ✓':'🎧 Conectar Spotify'}</button>
+    </div>
+    <div style="height:20px"></div>
+    <div class="section-title" style="font-size:16px; margin-bottom:8px;">Últimos treinos</div>
+    <div class="card">
+      ${recent.length===0 ? emptyState('📓','Nenhum treino ainda. Bora começar o primeiro?') :
+        recent.map(h => `
+          <div class="list-item" onclick="viewHistoryDetail('${h.id}')">
+            <div>
+              <div class="li-title">${escapeHtml(h.name)}</div>
+              <div class="li-sub">${fmtDate(h.date)} · ${h.exercises.length} exercícios</div>
+            </div>
+            <div class="chev">›</div>
+          </div>
+        `).join('')}
+    </div>
+  `;
+}
+
+function emptyState(emoji,text){
+  return `<div class="empty-state"><span class="emoji">${emoji}</span>${text}</div>`;
+}
+
+function escapeHtml(s){
+  const d = document.createElement('div'); d.innerText = s; return d.innerHTML;
+}
+
+// ---------- ROUTINES ----------
+function routinesScreen(){
+  return `
+    <div class="section-title">Suas rotinas</div>
+    <div class="section-sub">Monta um treino padrão pra não perder tempo pensando</div>
+    <button class="btn btn-secondary" onclick="openRoutineEditor()">+ Nova rotina</button>
+    <div style="height:16px"></div>
+    ${data.routines.length===0 ? `<div class="card">${emptyState('🗂️','Você ainda não tem rotinas salvas.')}</div>` :
+      data.routines.map(r => `
+        <div class="card routine-card" style="margin-bottom:10px;">
+          <div style="display:flex; gap:10px; align-items:center; flex:1;" onclick="viewRoutine('${r.id}')">
+            <div class="routine-dot"></div>
+            <div>
+              <div class="routine-name">${escapeHtml(r.name)}</div>
+              <div class="routine-meta">${r.exercises.length} exercício${r.exercises.length===1?'':'s'}</div>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-primary" style="width:auto;" onclick="startWorkout('${r.id}')">Iniciar</button>
+        </div>
+      `).join('')}
+  `;
+}
+
+function viewRoutine(id){
+  const r = data.routines.find(x=>x.id===id);
+  if(!r) return;
+  modal = { type:'routineView', routine: r };
+  render();
+}
+
+function openRoutineEditor(existing){
+  modal = { type:'routineEdit', name: existing? existing.name : '', exercises: existing? [...existing.exercises] : [], editId: existing? existing.id : null };
+  render();
+}
+
+function addExerciseToEditor(){
+  const input = document.getElementById('newExerciseInput');
+  const name = input.value.trim();
+  if(!name) return;
+  modal.exercises.push({ name });
+  input.value = '';
+  render();
+  setTimeout(()=> document.getElementById('newExerciseInput')?.focus(), 30);
+}
+window.addExerciseToEditor = addExerciseToEditor;
+
+function removeExerciseFromEditor(idx){
+  modal.exercises.splice(idx,1);
+  render();
+}
+window.removeExerciseFromEditor = removeExerciseFromEditor;
+
+async function saveRoutine(){
+  const nameInput = document.getElementById('routineNameInput');
+  const name = nameInput.value.trim();
+  if(!name){ showToast('Dá um nome pra rotina 🙂'); return; }
+  if(modal.exercises.length===0){ showToast('Adiciona pelo menos 1 exercício'); return; }
+  try{
+    if(modal.editId){
+      const updated = await api(`/api/routines/${modal.editId}`, { method:'PUT', body: JSON.stringify({name, exercises: modal.exercises}) });
+      const r = data.routines.find(x=>x.id===modal.editId);
+      r.name = updated.name; r.exercises = updated.exercises;
+    } else {
+      const created = await api('/api/routines', { method:'POST', body: JSON.stringify({name, exercises: modal.exercises}) });
+      data.routines.push(created);
+    }
+    modal = null;
+    currentTab = 'routines';
+    render();
+    showToast('Rotina salva! ✨');
+  }catch(e){
+    showToast('Não consegui salvar no servidor 😕');
+  }
+}
+window.saveRoutine = saveRoutine;
+
+async function deleteRoutine(id){
+  try{
+    await api(`/api/routines/${id}`, { method:'DELETE' });
+    data.routines = data.routines.filter(r=>r.id!==id);
+    modal = null;
+    render();
+    showToast('Rotina removida');
+  }catch(e){
+    showToast('Não consegui remover no servidor 😕');
+  }
+}
+window.deleteRoutine = deleteRoutine;
+
+// ---------- START WORKOUT ----------
+function openStartPicker(){
+  modal = { type:'startPicker' };
+  render();
+}
+window.openStartPicker = openStartPicker;
+
+function startWorkout(routineId){
+  const r = routineId ? data.routines.find(x=>x.id===routineId) : null;
+  activeWorkout = {
+    routineId: r ? r.id : null,
+    name: r ? r.name : 'Treino livre',
+    note: '',
+    exercises: r ? r.exercises.map(e => ({ name: e.name, note:'', supersetGroup:null, sets: [{ weight:'', reps:'', done:false, type:'normal', rpe:'' }] })) : [],
+    startedAt: new Date().toISOString()
+  };
+  sessionPRs = new Set();
+  modal = null;
+  saveActive();
+  render();
+}
+window.startWorkout = startWorkout;
+
+function updateWorkoutNote(val){
+  activeWorkout.note = val;
+}
+window.updateWorkoutNote = updateWorkoutNote;
+
+function updateExerciseNote(exIdx, val){
+  activeWorkout.exercises[exIdx].note = val;
+}
+window.updateExerciseNote = updateExerciseNote;
+
+function cycleSuperset(exIdx){
+  const ex = activeWorkout.exercises[exIdx];
+  const idx = ex.supersetGroup ? SUPERSET_LETTERS.indexOf(ex.supersetGroup) : -1;
+  ex.supersetGroup = (idx+1 >= SUPERSET_LETTERS.length) ? null : SUPERSET_LETTERS[idx+1];
+  saveActive();
+  render();
+}
+window.cycleSuperset = cycleSuperset;
+
+function addExerciseToActive(){
+  openExercisePicker('active');
+}
+window.addExerciseToActive = addExerciseToActive;
+
+// ---------- EXERCISE LIBRARY PICKER ----------
+function openExercisePicker(target){
+  const prev = target==='routine' ? { name: modal.name, exercises: modal.exercises, editId: modal.editId } : null;
+  modal = { type:'exercisePicker', target, group:null, prev };
+  render();
+}
+window.openExercisePicker = openExercisePicker;
+
+function pickLibraryGroup(g){
+  modal.group = g;
+  render();
+}
+window.pickLibraryGroup = pickLibraryGroup;
+
+function backToLibraryGroups(){
+  modal.group = null;
+  render();
+}
+window.backToLibraryGroups = backToLibraryGroups;
+
+function pickLibraryExercise(encodedName){
+  const name = decodeURIComponent(encodedName || '').trim();
+  if(!name){ showToast('Escreve ou escolhe um exercício'); return; }
+  if(modal.target==='routine'){
+    modal.prev.exercises.push({ name });
+    modal = { type:'routineEdit', name: modal.prev.name, exercises: modal.prev.exercises, editId: modal.prev.editId };
+  } else {
+    activeWorkout.exercises.push({ name, note:'', supersetGroup:null, sets:[{weight:'',reps:'',done:false,type:'normal',rpe:''}] });
+    saveActive();
+    modal = null;
+  }
+  render();
+}
+window.pickLibraryExercise = pickLibraryExercise;
+
+function pickCustomExercise(){
+  const input = document.getElementById('customExerciseInput');
+  pickLibraryExercise(encodeURIComponent(input ? input.value : ''));
+}
+window.pickCustomExercise = pickCustomExercise;
+
+function closeExercisePicker(){
+  if(modal.target==='routine' && modal.prev){
+    modal = { type:'routineEdit', name: modal.prev.name, exercises: modal.prev.exercises, editId: modal.prev.editId };
+  } else {
+    modal = null;
+  }
+  render();
+}
+window.closeExercisePicker = closeExercisePicker;
+
+// ---------- EXERCISE PHOTOS ----------
+function photoStyleFor(name){
+  const url = data.exercisePhotos[name];
+  return url ? `background-image:url('${url}');` : '';
+}
+
+function triggerPhotoUpload(encodedName){
+  const input = document.getElementById('photoUploadInput');
+  input.dataset.targetName = decodeURIComponent(encodedName);
+  input.click();
+}
+window.triggerPhotoUpload = triggerPhotoUpload;
+
+function resizeImageToDataUrl(file, maxSize, quality){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      const img = new Image();
+      img.onload = ()=>{
+        let w = img.width, h = img.height;
+        if(w > h){ if(w > maxSize){ h = Math.round(h*maxSize/w); w = maxSize; } }
+        else { if(h > maxSize){ w = Math.round(w*maxSize/h); h = maxSize; } }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handlePhotoFileSelected(inputEl){
+  const file = inputEl.files && inputEl.files[0];
+  const name = inputEl.dataset.targetName;
+  inputEl.value = '';
+  if(!file || !name) return;
+  try{
+    const dataUrl = await resizeImageToDataUrl(file, 260, 0.72);
+    await api('/api/exercise-photos', { method:'PUT', body: JSON.stringify({ name, photo: dataUrl }) });
+    data.exercisePhotos[name] = dataUrl;
+    render();
+    showToast('Foto salva! 📸');
+  }catch(e){
+    showToast('Não consegui salvar a foto 😕');
+  }
+}
+window.handlePhotoFileSelected = handlePhotoFileSelected;
+
+async function deleteExercisePhoto(encodedName){
+  const name = decodeURIComponent(encodedName);
+  try{
+    await api('/api/exercise-photos', { method:'DELETE', body: JSON.stringify({ name }) });
+    delete data.exercisePhotos[name];
+    render();
+    showToast('Foto removida');
+  }catch(e){
+    showToast('Não consegui apagar no servidor 😕');
+  }
+}
+window.deleteExercisePhoto = deleteExercisePhoto;
+
+function addSet(exIdx){
+  const ex = activeWorkout.exercises[exIdx];
+  const last = ex.sets[ex.sets.length-1];
+  ex.sets.push({ weight: last? last.weight:'', reps: last? last.reps:'', done:false, type: last? (last.type||'normal') : 'normal', rpe:'' });
+  saveActive();
+  render();
+}
+window.addSet = addSet;
+
+function removeSet(exIdx,setIdx){
+  activeWorkout.exercises[exIdx].sets.splice(setIdx,1);
+  saveActive();
+  render();
+}
+window.removeSet = removeSet;
+
+function updateSetField(exIdx,setIdx,field,value){
+  activeWorkout.exercises[exIdx].sets[setIdx][field] = value;
+}
+window.updateSetField = updateSetField;
+
+function cycleSetType(exIdx,setIdx){
+  const s = activeWorkout.exercises[exIdx].sets[setIdx];
+  const cur = SET_TYPES.indexOf(s.type||'normal');
+  s.type = SET_TYPES[(cur+1)%SET_TYPES.length];
+  saveActive();
+  render();
+}
+window.cycleSetType = cycleSetType;
+
+function setTypeLabel(type, idx){
+  if(type==='warmup') return 'W';
+  if(type==='drop') return 'D';
+  if(type==='failure') return 'F';
+  return idx+1;
+}
+function setTypeClass(type){
+  if(type==='warmup') return 'set-type-warmup';
+  if(type==='drop') return 'set-type-drop';
+  if(type==='failure') return 'set-type-failure';
+  return '';
+}
+function estimate1RM(weight, reps){
+  if(!weight || !reps) return 0;
+  return weight * (1 + reps/30);
+}
+
+function toggleSetDone(exIdx,setIdx){
+  const s = activeWorkout.exercises[exIdx].sets[setIdx];
+  s.done = !s.done;
+  saveActive();
+  render();
+  if(s.done){
+    celebrateIfPR(exIdx, s);
+    startRestTimer(restDefaultSeconds);
+  }
+}
+window.toggleSetDone = toggleSetDone;
+
+function historicalPR(name){
+  let best = 0;
+  data.history.forEach(h=>{
+    const ex = h.exercises.find(e=>e.name===name);
+    if(ex) ex.sets.forEach(st=>{
+      if((st.type||'normal')==='warmup') return;
+      const w = parseFloat(st.weight)||0;
+      if(w>best) best = w;
+    });
+  });
+  return best;
+}
+
+function celebrateIfPR(exIdx, s){
+  if((s.type||'normal')==='warmup') return;
+  const w = parseFloat(s.weight)||0;
+  if(w<=0) return;
+  const name = activeWorkout.exercises[exIdx].name;
+  if(sessionPRs.has(name)) return;
+  const pr = historicalPR(name);
+  if(w > pr){
+    sessionPRs.add(name);
+    setTimeout(()=> showToast(`🎉 Novo recorde em ${name}: ${w}kg!`, 3200), 250);
+  }
+}
+
+// ---------- REST TIMER ----------
+let notifAsked = false;
+let alarmTimeoutId = null;
+
+function maybeAskNotificationPermission(){
+  if(notifAsked) return;
+  notifAsked = true;
+  try{
+    if('Notification' in window && Notification.permission==='default'){
+      Notification.requestPermission().catch(()=>{});
+    }
+  }catch(e){}
+}
+
+function startRestTimer(seconds){
+  maybeAskNotificationPermission();
+  if(restTimer) clearInterval(restTimer.tickId);
+  dismissRestAlarm();
+  restDefaultSeconds = seconds;
+  restTimer = { total: seconds, remaining: seconds, tickId: null };
+  renderRestBar();
+  restTimer.tickId = setInterval(()=>{
+    if(!restTimer) return;
+    restTimer.remaining--;
+    if(restTimer.remaining<=0){
+      clearInterval(restTimer.tickId);
+      restTimer = null;
+      try{ navigator.vibrate && navigator.vibrate([300,150,300,150,300]); }catch(e){}
+      playAlarm();
+      showRestAlarm();
+      if(document.hidden) sendRestNotification();
+      return;
+    }
+    renderRestBar();
+  },1000);
+}
+window.startRestTimer = startRestTimer;
+
+function adjustRestTimer(delta){
+  if(!restTimer) return;
+  restTimer.remaining = Math.max(0, restTimer.remaining + delta);
+  restTimer.total = Math.max(restTimer.total, restTimer.remaining);
+  renderRestBar();
+}
+window.adjustRestTimer = adjustRestTimer;
+
+function skipRestTimer(){
+  if(restTimer) clearInterval(restTimer.tickId);
+  restTimer = null;
+  renderRestBar();
+}
+window.skipRestTimer = skipRestTimer;
+
+function showRestAlarm(){
+  const el = document.getElementById('restTimerBar');
+  if(!el) return;
+  el.classList.add('show','alarm');
+  el.innerHTML = `
+    <div class="rest-bar-content" style="justify-content:center; gap:12px;">
+      <div class="rest-bar-time">⏰ Descanso acabou! Bora 💪</div>
+      <button class="rest-btn rest-btn-skip" onclick="dismissRestAlarm()">OK</button>
+    </div>
+  `;
+  clearTimeout(alarmTimeoutId);
+  alarmTimeoutId = setTimeout(dismissRestAlarm, 8000);
+}
+
+function dismissRestAlarm(){
+  clearTimeout(alarmTimeoutId);
+  const el = document.getElementById('restTimerBar');
+  if(el){ el.classList.remove('show','alarm'); el.innerHTML=''; }
+}
+window.dismissRestAlarm = dismissRestAlarm;
+
+function playAlarm(){
+  try{
+    const Ctx = window.AudioContext||window.webkitAudioContext;
+    const ctx = new Ctx();
+    const freqs = [880,660,880];
+    freqs.forEach((f,i)=>{
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type = 'sine'; o.frequency.value = f; g.gain.value = 0.18;
+      const start = ctx.currentTime + i*0.3;
+      o.start(start);
+      o.stop(start+0.24);
+    });
+    setTimeout(()=>{ try{ ctx.close(); }catch(e){} }, 1300);
+  }catch(e){ /* audio indisponível, tudo bem */ }
+}
+
+function sendRestNotification(){
+  try{
+    if('Notification' in window && Notification.permission==='granted'){
+      new Notification('Descanso acabou! 💪', { body:'Bora pra próxima série.', tag:'clarinha-rest' });
+    }
+  }catch(e){ /* notificação indisponível, tudo bem */ }
+}
+
+function renderRestBar(){
+  const el = document.getElementById('restTimerBar');
+  if(!el) return;
+  if(el.classList.contains('alarm')) return;
+  if(!restTimer){
+    el.classList.remove('show');
+    el.innerHTML = '';
+    return;
+  }
+  const pct = Math.max(0, Math.min(100, (restTimer.remaining/restTimer.total)*100));
+  el.classList.add('show');
+  el.innerHTML = `
+    <div class="rest-bar-fill" style="width:${pct}%;"></div>
+    <div class="rest-bar-content">
+      <div class="rest-bar-time">⏱️ ${fmtDuration(restTimer.remaining)}</div>
+      <div class="rest-bar-actions">
+        <button class="rest-btn" onclick="adjustRestTimer(-15)">−15s</button>
+        <button class="rest-btn" onclick="adjustRestTimer(15)">+15s</button>
+        <button class="rest-btn rest-btn-skip" onclick="skipRestTimer()">Pular</button>
+      </div>
+    </div>
+  `;
+}
+
+function confirmCancelWorkout(){
+  modal = { type:'confirmCancel' };
+  render();
+}
+window.confirmCancelWorkout = confirmCancelWorkout;
+
+function cancelWorkoutConfirmed(){
+  activeWorkout = null;
+  saveActive();
+  modal = null;
+  if(restTimer){ clearInterval(restTimer.tickId); restTimer = null; }
+  dismissRestAlarm();
+  clearInterval(durationTickId);
+  stopSpotifyPolling();
+  render();
+}
+window.cancelWorkoutConfirmed = cancelWorkoutConfirmed;
+
+async function finishWorkout(){
+  const cleaned = activeWorkout.exercises
+    .map(ex => ({
+      name: ex.name,
+      note: ex.note || undefined,
+      supersetGroup: ex.supersetGroup || undefined,
+      sets: ex.sets.filter(s => s.weight!=='' || s.reps!=='')
+    }))
+    .filter(ex => ex.sets.length>0);
+  if(cleaned.length===0){
+    showToast('Registra pelo menos uma série antes de terminar 💛');
+    return;
+  }
+  const durationSeconds = Math.round((Date.now() - new Date(activeWorkout.startedAt).getTime())/1000);
+  const volume = workoutVolume(cleaned);
+  const payload = { name: activeWorkout.name, date: new Date().toISOString(), exercises: cleaned, durationSeconds, volume, note: activeWorkout.note || undefined };
+  const levelBefore = levelInfo(totalXP()).level;
+  const unlockedBefore = new Set(unlockedAchievements().map(a=>a.id));
+  try{
+    const created = await api('/api/history', { method:'POST', body: JSON.stringify(payload) });
+    data.history.push(created);
+    activeWorkout = null;
+    if(restTimer){ clearInterval(restTimer.tickId); restTimer = null; }
+    dismissRestAlarm();
+    clearInterval(durationTickId);
+    stopSpotifyPolling();
+    await saveActive();
+    currentTab = 'home';
+    render();
+    showToast('Treino salvo! Arrasou 🌸');
+    const levelAfter = levelInfo(totalXP()).level;
+    const newAchievements = unlockedAchievements().filter(a => !unlockedBefore.has(a.id));
+    let delay = 2000;
+    if(levelAfter > levelBefore){
+      setTimeout(()=> showToast(`⭐ Subiu pro nível ${levelAfter}!`, 3000), delay);
+      delay += 2600;
+    }
+    newAchievements.forEach(a=>{
+      setTimeout(()=> showToast(`🏆 Conquista desbloqueada: ${a.title}!`, 3000), delay);
+      delay += 2600;
+    });
+  }catch(e){
+    showToast('Não consegui salvar no servidor 😕');
+  }
+}
+window.finishWorkout = finishWorkout;
+
+function renderActiveOverlay(){
+  const div = document.createElement('div');
+  div.className = 'overlay';
+  div.id = 'activeOverlay';
+  div.innerHTML = `
+    <div class="overlay-header">
+      <button class="icon-btn" onclick="confirmCancelWorkout()">✕</button>
+      <div class="overlay-title">${escapeHtml(activeWorkout.name)}</div>
+      <button class="icon-btn" onclick="openWarmupCalc()" title="Calculadora de aquecimento">🔥</button>
+    </div>
+    <div class="overlay-stats">
+      <div><div class="ov-stat" id="liveDuration">0:00</div><div class="ov-stat-label">Duração</div></div>
+      <div><div class="ov-stat">${workoutVolume(activeWorkout.exercises).toLocaleString('pt-BR')}kg</div><div class="ov-stat-label">Volume total</div></div>
+    </div>
+    <div style="padding:8px 20px 0;">
+      <textarea class="workout-note-input" rows="1" placeholder="Notas do treino (opcional)"
+        oninput="updateWorkoutNote(this.value)" onblur="saveActive()">${escapeHtml(activeWorkout.note||'')}</textarea>
+    </div>
+    <div style="padding-top:14px;">
+      ${activeWorkout.exercises.map((ex,exIdx)=>{
+        const linked = exIdx>0 && ex.supersetGroup && activeWorkout.exercises[exIdx-1].supersetGroup===ex.supersetGroup;
+        const borderStyle = ex.supersetGroup ? `border-left:4px solid ${SUPERSET_COLORS[ex.supersetGroup]};` : '';
+        const marginStyle = linked ? 'margin-top:-6px;' : '';
+        return `
+        <div class="ex-block" style="${borderStyle}${marginStyle}">
+          <div class="ex-block-header">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div class="ex-photo-thumb ex-photo-thumb-sm ${data.exercisePhotos[ex.name]?'has-photo':''}" onclick="triggerPhotoUpload('${encodeURIComponent(ex.name)}')" style="${photoStyleFor(ex.name)}">${data.exercisePhotos[ex.name]?'':'📷'}</div>
+              <div style="min-width:0;">
+                <div class="ex-block-name">${escapeHtml(ex.name)}</div>
+                ${lastTimeText(ex.name) ? `<div class="ex-last-time ex-last-time-tap" onclick="copyLastTime(${exIdx})">📋 Última vez: ${escapeHtml(lastTimeText(ex.name))}</div>` : ''}
+              </div>
+            </div>
+            <button class="superset-tag ${ex.supersetGroup?'active':''}" onclick="cycleSuperset(${exIdx})">${ex.supersetGroup ? '🔗 Superset '+ex.supersetGroup : '🔗 Superset'}</button>
+          </div>
+          <div class="set-cols-label"><div></div><div>Kg</div><div>Reps</div><div>RPE</div><div></div></div>
+          ${ex.sets.map((s,setIdx)=>`
+            <div class="set-row">
+              <div class="set-num ${setTypeClass(s.type)}" onclick="cycleSetType(${exIdx},${setIdx})">${setTypeLabel(s.type,setIdx)}</div>
+              <input class="set-input" type="number" inputmode="decimal" placeholder="0" value="${s.weight}"
+                oninput="updateSetField(${exIdx},${setIdx},'weight',this.value)" onblur="saveActive()">
+              <input class="set-input" type="number" inputmode="numeric" placeholder="0" value="${s.reps}"
+                oninput="updateSetField(${exIdx},${setIdx},'reps',this.value)" onblur="saveActive()">
+              <input class="set-input set-rpe-input" type="number" inputmode="numeric" min="1" max="10" placeholder="-" value="${s.rpe||''}"
+                oninput="updateSetField(${exIdx},${setIdx},'rpe',this.value)" onblur="saveActive()">
+              <div class="set-check ${s.done?'done':''}" onclick="toggleSetDone(${exIdx},${setIdx})">✓</div>
+            </div>
+          `).join('')}
+          <div class="add-set-link" onclick="addSet(${exIdx})">+ Adicionar série</div>
+          <input class="set-input ex-note-input" placeholder="Nota do exercício (opcional)" value="${escapeHtml(ex.note||'')}"
+            oninput="updateExerciseNote(${exIdx}, this.value)" onblur="saveActive()">
+        </div>
+      `;}).join('')}
+      <div style="padding:0 20px 10px;">
+        <button class="btn btn-secondary" onclick="addExerciseToActive()">+ Adicionar exercício</button>
+      </div>
+    </div>
+    <div class="finish-bar">
+      <button class="btn btn-primary" onclick="finishWorkout()">Finalizar treino ✅</button>
+    </div>
+  `;
+  document.getElementById('app').appendChild(div);
+  startDurationTick();
+  renderRestBar();
+  startSpotifyPolling();
+}
+
+function startDurationTick(){
+  clearInterval(durationTickId);
+  const tick = ()=>{
+    const el = document.getElementById('liveDuration');
+    if(!el || !activeWorkout){ clearInterval(durationTickId); return; }
+    el.textContent = fmtDuration((Date.now() - new Date(activeWorkout.startedAt).getTime())/1000);
+  };
+  tick();
+  durationTickId = setInterval(tick, 1000);
+}
+
+// ---------- HISTORY ----------
+function historyScreen(){
+  const sorted = [...data.history].sort((a,b)=> new Date(b.date)-new Date(a.date));
+  return `
+    <div class="section-title">Histórico</div>
+    <div class="section-sub">Tudo que você já treinou até aqui</div>
+    ${calendarWidget()}
+    <div class="card">
+      ${sorted.length===0 ? emptyState('📭','Sem treinos registrados ainda.') :
+        sorted.map(h => `
+          <div class="list-item" onclick="viewHistoryDetail('${h.id}')">
+            <div>
+              <div class="li-title">${escapeHtml(h.name)}</div>
+              <div class="li-sub">${fmtDate(h.date)} · ${h.exercises.length} exercícios · ${totalSets(h)} séries${fmtDurationShort(h.durationSeconds) ? ' · '+fmtDurationShort(h.durationSeconds) : ''}</div>
+            </div>
+            <div class="chev">›</div>
+          </div>
+        `).join('')}
+    </div>
+  `;
+}
+function totalSets(h){ return h.exercises.reduce((a,e)=>a+e.sets.length,0); }
+
+function viewHistoryDetail(id){
+  const h = data.history.find(x=>x.id===id);
+  if(!h) return;
+  modal = { type:'historyDetail', workout: h };
+  render();
+}
+window.viewHistoryDetail = viewHistoryDetail;
+
+async function deleteHistoryEntry(id){
+  try{
+    await api(`/api/history/${id}`, { method:'DELETE' });
+    data.history = data.history.filter(h=>h.id!==id);
+    modal = null;
+    render();
+    showToast('Treino apagado');
+  }catch(e){
+    showToast('Não consegui apagar no servidor 😕');
+  }
+}
+window.deleteHistoryEntry = deleteHistoryEntry;
+
+async function duplicateAsRoutine(id){
+  const h = data.history.find(x=>x.id===id);
+  if(!h) return;
+  const exercises = h.exercises.map(e => ({ name: e.name }));
+  try{
+    const created = await api('/api/routines', { method:'POST', body: JSON.stringify({ name: h.name+' (rotina)', exercises }) });
+    data.routines.push(created);
+    modal = null;
+    currentTab = 'routines';
+    render();
+    showToast('Rotina criada a partir do treino! ✨');
+  }catch(e){
+    showToast('Não consegui salvar no servidor 😕');
+  }
+}
+window.duplicateAsRoutine = duplicateAsRoutine;
+
+// ---------- CALENDAR ----------
+function workoutDatesSet(){
+  return new Set(data.history.map(h => new Date(h.date).toDateString()));
+}
+function shiftCalendarMonth(delta){
+  calendarCursor.setMonth(calendarCursor.getMonth()+delta);
+  render();
+}
+window.shiftCalendarMonth = shiftCalendarMonth;
+
+function viewCalendarDay(y,m,d){
+  const dateStr = new Date(y,m,d).toDateString();
+  const entries = data.history.filter(h => new Date(h.date).toDateString()===dateStr);
+  if(entries.length===1){
+    viewHistoryDetail(entries[0].id);
+  } else if(entries.length>1){
+    modal = { type:'dayList', entries, dateLabel: fmtDate(new Date(y,m,d).toISOString()) };
+    render();
+  }
+}
+window.viewCalendarDay = viewCalendarDay;
+
+function calendarWidget(){
+  const y = calendarCursor.getFullYear(), m = calendarCursor.getMonth();
+  const first = new Date(y,m,1);
+  const startDow = (first.getDay()+6)%7;
+  const daysInMonth = new Date(y,m+1,0).getDate();
+  const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const trained = workoutDatesSet();
+  const todayStr = new Date().toDateString();
+  let cells = '';
+  for(let i=0;i<startDow;i++) cells += `<div class="cal-cell empty"></div>`;
+  for(let d=1; d<=daysInMonth; d++){
+    const dateObj = new Date(y,m,d);
+    const isTrained = trained.has(dateObj.toDateString());
+    const isToday = dateObj.toDateString()===todayStr;
+    cells += `<div class="cal-cell ${isTrained?'trained':''} ${isToday?'today':''}" onclick="viewCalendarDay(${y},${m},${d})">${d}</div>`;
+  }
+  return `
+    <div class="card" style="margin-bottom:14px;">
+      <div class="cal-header">
+        <button class="icon-btn" style="width:30px;height:30px;font-size:14px;" onclick="shiftCalendarMonth(-1)">‹</button>
+        <div class="cal-title">${monthNames[m]} ${y}</div>
+        <button class="icon-btn" style="width:30px;height:30px;font-size:14px;" onclick="shiftCalendarMonth(1)">›</button>
+      </div>
+      <div class="cal-grid cal-dow">
+        ${['S','T','Q','Q','S','S','D'].map(d=>`<div class="cal-dow-cell">${d}</div>`).join('')}
+      </div>
+      <div class="cal-grid">${cells}</div>
+    </div>
+  `;
+}
+
+// ---------- PROGRESS ----------
+function allExerciseNames(){
+  const set = new Set();
+  data.history.forEach(h => h.exercises.forEach(e => set.add(e.name)));
+  return [...set].sort((a,b)=>a.localeCompare(b));
+}
+
+function progressScreen(){
+  const names = allExerciseNames();
+  if(!progressExercise) progressExercise = '__bw__';
+
+  const pillRow = `
+    <div class="pill-row">
+      <div class="pill ${progressExercise==='__bw__'?'active':''}" onclick="setProgressExercise('${encodeURIComponent('__bw__')}')">⚖️ Peso corporal</div>
+      <div class="pill ${progressExercise==='__meas__'?'active':''}" onclick="setProgressExercise('${encodeURIComponent('__meas__')}')">📏 Medidas</div>
+      <div class="pill ${progressExercise==='__achv__'?'active':''}" onclick="setProgressExercise('${encodeURIComponent('__achv__')}')">🏆 Conquistas</div>
+      ${names.map(n => `<div class="pill ${n===progressExercise?'active':''}" onclick="setProgressExercise('${encodeURIComponent(n)}')">${escapeHtml(n)}</div>`).join('')}
+    </div>
+  `;
+
+  if(progressExercise==='__bw__'){
+    return `
+      <div class="section-title">Progresso</div>
+      <div class="section-sub">Peso corporal, medidas e evolução nos exercícios</div>
+      ${pillRow}
+      ${bodyweightSection()}
+    `;
+  }
+
+  if(progressExercise==='__meas__'){
+    return `
+      <div class="section-title">Progresso</div>
+      <div class="section-sub">Peso corporal, medidas e evolução nos exercícios</div>
+      ${pillRow}
+      ${measurementsSection()}
+    `;
+  }
+
+  if(progressExercise==='__achv__'){
+    return `
+      <div class="section-title">Progresso</div>
+      <div class="section-sub">Peso corporal, medidas e evolução nos exercícios</div>
+      ${pillRow}
+      ${achievementsSection()}
+    `;
+  }
+
+  if(names.length===0 || !names.includes(progressExercise)){
+    return `
+      <div class="section-title">Progresso</div>
+      <div class="section-sub">Peso corporal, medidas e evolução nos exercícios</div>
+      ${pillRow}
+      <div class="card">${emptyState('📈','Registra treinos com esse exercício pra ver sua evolução aqui.')}</div>
+    `;
+  }
+
+  const sessions = data.history
+    .filter(h => h.exercises.some(e => e.name===progressExercise))
+    .sort((a,b)=> new Date(a.date)-new Date(b.date))
+    .map(h => {
+      const ex = h.exercises.find(e=>e.name===progressExercise);
+      let best = {weight:0,reps:0};
+      ex.sets.forEach(s=>{
+        if((s.type||'normal')==='warmup') return;
+        const w = parseFloat(s.weight)||0;
+        if(w > best.weight) best = {weight:w, reps: parseFloat(s.reps)||0};
+      });
+      return { date: h.date, best };
+    });
+
+  const allSets = [];
+  data.history.forEach(h=>{
+    const ex = h.exercises.find(e=>e.name===progressExercise);
+    if(ex) ex.sets.forEach(s => allSets.push(s));
+  });
+  const nonWarmupSets = allSets.filter(s => (s.type||'normal')!=='warmup');
+
+  const pr = sessions.reduce((m,s)=> Math.max(m,s.best.weight), 0);
+  const best1RM = Math.round(nonWarmupSets.reduce((m,s)=>{
+    const w = parseFloat(s.weight)||0, r = parseFloat(s.reps)||0;
+    return Math.max(m, estimate1RM(w,r));
+  },0));
+  const last8 = sessions.slice(-8);
+  const maxW = Math.max(...last8.map(s=>s.best.weight), 1);
+
+  function bestOfType(t){
+    const filtered = allSets.filter(s => (s.type||'normal')===t);
+    return filtered.reduce((best,s)=>{
+      const w = parseFloat(s.weight)||0;
+      return (!best || w>best.weight) ? { weight:w, reps: parseFloat(s.reps)||0 } : best;
+    }, null);
+  }
+  const bestFailure = bestOfType('failure');
+  const bestDrop = bestOfType('drop');
+
+  return `
+    <div class="section-title">Progresso</div>
+    <div class="section-sub">Escolhe um exercício pra ver sua evolução</div>
+    ${pillRow}
+    <div class="card">
+      <div class="stats-row" style="margin-bottom:6px;">
+        <div class="stat-box"><div class="stat-num">${pr}kg</div><div class="stat-label">Recorde (PR)</div></div>
+        <div class="stat-box"><div class="stat-num stat-num-sm">${best1RM}kg</div><div class="stat-label">1RM estimado</div></div>
+        <div class="stat-box"><div class="stat-num">${sessions.length}</div><div class="stat-label">Sessões</div></div>
+      </div>
+      <div class="bar-chart">
+        ${last8.map(s => `
+          <div class="bar-col">
+            <div class="bar-val">${s.best.weight||'-'}</div>
+            <div class="bar" style="height:${Math.max((s.best.weight/maxW)*100,4)}%;"></div>
+            <div class="bar-date">${fmtDate(s.date).split(',')[0]}</div>
+          </div>
+        `).join('')}
+      </div>
+      ${(bestFailure||bestDrop) ? `
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+          <label style="margin-top:0;">Recordes por tipo de série</label>
+          ${bestFailure ? `<div class="li-sub" style="padding:2px 0;"><b class="set-type-failure">F</b> Falha: <b style="color:var(--text);">${bestFailure.weight}kg</b> × ${bestFailure.reps}</div>` : ''}
+          ${bestDrop ? `<div class="li-sub" style="padding:2px 0;"><b class="set-type-drop">D</b> Drop set: <b style="color:var(--text);">${bestDrop.weight}kg</b> × ${bestDrop.reps}</div>` : ''}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+function setProgressExercise(n){
+  progressExercise = decodeURIComponent(n);
+  render();
+}
+window.setProgressExercise = setProgressExercise;
+
+function achievementsSection(){
+  const unlocked = new Set(unlockedAchievements().map(a=>a.id));
+  return `
+    <div class="card">
+      <label style="margin-top:0;">${unlocked.size}/${ACHIEVEMENTS.length} conquistadas</label>
+      <div class="achv-grid">
+        ${ACHIEVEMENTS.map(a => `
+          <div class="achv-card ${unlocked.has(a.id)?'unlocked':''}">
+            <div class="achv-emoji">${unlocked.has(a.id) ? a.emoji : '🔒'}</div>
+            <div class="achv-title">${a.title}</div>
+            <div class="achv-desc">${a.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function bodyweightSection(){
+  const sorted = [...data.bodyweight].sort((a,b)=> new Date(a.date)-new Date(b.date));
+  const last8 = sorted.slice(-8);
+  const maxW = Math.max(...last8.map(b=>parseFloat(b.weight)||0), 1);
+  const current = sorted.length ? sorted[sorted.length-1].weight : null;
+  return `
+    <div class="card" style="margin-bottom:12px;">
+      <label style="margin-top:0;">Registrar peso de hoje</label>
+      <div style="display:flex; gap:8px;">
+        <input id="bwInput" type="number" inputmode="decimal" placeholder="Ex: 62.5" step="0.1">
+        <button class="btn btn-primary btn-sm" style="width:auto; white-space:nowrap;" onclick="addBodyweight()">Salvar</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="stats-row" style="margin-bottom:6px;">
+        <div class="stat-box"><div class="stat-num">${current!=null? current+'kg' : '-'}</div><div class="stat-label">Atual</div></div>
+        <div class="stat-box"><div class="stat-num">${sorted.length}</div><div class="stat-label">Registros</div></div>
+      </div>
+      ${last8.length ? `
+        <div class="bar-chart">
+          ${last8.map(b => `
+            <div class="bar-col">
+              <div class="bar-val">${b.weight}</div>
+              <div class="bar" style="height:${Math.max((parseFloat(b.weight)/maxW)*100,4)}%;"></div>
+              <div class="bar-date">${fmtDate(b.date).split(',')[0]}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : emptyState('⚖️','Registra seu peso pra acompanhar aqui.')}
+    </div>
+    ${sorted.length ? `
+      <div class="card" style="margin-top:12px;">
+        ${[...sorted].reverse().map(b => `
+          <div class="list-item">
+            <div>
+              <div class="li-title">${b.weight}kg</div>
+              <div class="li-sub">${fmtDate(b.date)}</div>
+            </div>
+            <div class="btn-danger-ghost" style="padding:6px 10px; font-size:12px;" onclick="deleteBodyweight('${b.id}')">Excluir</div>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+  `;
+}
+
+function setMeasurementField(f){
+  measurementField = f;
+  render();
+}
+window.setMeasurementField = setMeasurementField;
+
+function measurementsSection(){
+  const sorted = [...data.measurements].sort((a,b)=> new Date(a.date)-new Date(b.date));
+  const fieldsWithData = Object.keys(MEASUREMENT_FIELDS).filter(f => sorted.some(m => m.values && m.values[f]!=null));
+  if(!MEASUREMENT_FIELDS[measurementField]) measurementField = 'arm';
+  const chartData = sorted.filter(m => m.values && m.values[measurementField]!=null).slice(-8);
+  const maxV = Math.max(...chartData.map(m=>parseFloat(m.values[measurementField])||0), 1);
+  return `
+    <div class="card" style="margin-bottom:12px;">
+      <label style="margin-top:0;">Registrar medidas de hoje (cm)</label>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        ${Object.entries(MEASUREMENT_FIELDS).map(([k,label])=>`
+          <div>
+            <label style="margin:8px 0 4px; font-size:10.5px;">${label}</label>
+            <input id="meas_${k}" type="number" inputmode="decimal" placeholder="-">
+          </div>
+        `).join('')}
+      </div>
+      <div style="height:10px"></div>
+      <button class="btn btn-primary btn-sm" style="width:100%;" onclick="addMeasurement()">Salvar medidas</button>
+    </div>
+    ${fieldsWithData.length ? `
+      <div class="pill-row">
+        ${fieldsWithData.map(f=>`<div class="pill ${f===measurementField?'active':''}" onclick="setMeasurementField('${f}')">${MEASUREMENT_FIELDS[f]}</div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="bar-chart">
+          ${chartData.map(m => `
+            <div class="bar-col">
+              <div class="bar-val">${m.values[measurementField]}</div>
+              <div class="bar" style="height:${Math.max((parseFloat(m.values[measurementField])/maxV)*100,4)}%;"></div>
+              <div class="bar-date">${fmtDate(m.date).split(',')[0]}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : `<div class="card">${emptyState('📏','Registra suas medidas pra acompanhar aqui.')}</div>`}
+    ${sorted.length ? `
+      <div class="card" style="margin-top:12px;">
+        ${[...sorted].reverse().map(m => `
+          <div class="list-item">
+            <div>
+              <div class="li-title">${fmtDate(m.date)}</div>
+              <div class="li-sub">${Object.entries(MEASUREMENT_FIELDS).filter(([k])=> m.values && m.values[k]!=null).map(([k,label])=>`${label} ${m.values[k]}cm`).join(' · ')}</div>
+            </div>
+            <div class="btn-danger-ghost" style="padding:6px 10px; font-size:12px;" onclick="deleteMeasurement('${m.id}')">Excluir</div>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+  `;
+}
+
+async function addMeasurement(){
+  const values = {};
+  Object.keys(MEASUREMENT_FIELDS).forEach(k=>{
+    const el = document.getElementById('meas_'+k);
+    const v = el ? parseFloat(el.value) : NaN;
+    if(!isNaN(v) && v>0) values[k] = v;
+  });
+  if(Object.keys(values).length===0){ showToast('Preenche pelo menos uma medida'); return; }
+  try{
+    const created = await api('/api/measurements', { method:'POST', body: JSON.stringify({ date: new Date().toISOString(), values }) });
+    data.measurements.push(created);
+    render();
+    showToast('Medidas registradas! 📏');
+  }catch(e){
+    showToast('Não consegui salvar no servidor 😕');
+  }
+}
+window.addMeasurement = addMeasurement;
+
+async function deleteMeasurement(id){
+  try{
+    await api(`/api/measurements/${id}`, { method:'DELETE' });
+    data.measurements = data.measurements.filter(m=>m.id!==id);
+    render();
+    showToast('Registro apagado');
+  }catch(e){
+    showToast('Não consegui apagar no servidor 😕');
+  }
+}
+window.deleteMeasurement = deleteMeasurement;
+
+// ---------- WARM-UP CALCULATOR ----------
+function openWarmupCalc(){
+  modal = { type:'warmupCalc', weight: 60 };
+  render();
+}
+window.openWarmupCalc = openWarmupCalc;
+
+function calcWarmup(workWeight){
+  const steps = [
+    { pct:0.4, reps:10 },
+    { pct:0.6, reps:5 },
+    { pct:0.8, reps:3 }
+  ];
+  return steps.map(s => ({ weight: Math.round((workWeight*s.pct)/2.5)*2.5, reps: s.reps }));
+}
+
+function recalcWarmup(){
+  const weightEl = document.getElementById('warmupWeight');
+  const resultEl = document.getElementById('warmupResult');
+  if(!weightEl || !resultEl) return;
+  const workWeight = parseFloat(weightEl.value)||0;
+  modal.weight = workWeight;
+  if(workWeight<=0){
+    resultEl.innerHTML = `<div class="section-sub" style="margin:0;">Digita o peso que você vai usar na série de trabalho.</div>`;
+    return;
+  }
+  const steps = calcWarmup(workWeight);
+  resultEl.innerHTML = `
+    <label style="margin-top:0;">Séries de aquecimento sugeridas</label>
+    ${steps.map((s,i)=>`
+      <div class="li-sub" style="padding:6px 0; font-size:14px;">Série ${i+1}: <b style="color:var(--text);">${s.weight}kg</b> × ${s.reps} reps</div>
+    `).join('')}
+    <div class="li-sub" style="padding:6px 0; font-size:14px; border-top:1px solid var(--border); margin-top:4px; padding-top:10px;">Série de trabalho: <b style="color:var(--text);">${workWeight}kg</b></div>
+  `;
+}
+window.recalcWarmup = recalcWarmup;
+
+// ---------- BODYWEIGHT ----------
+async function addBodyweight(){
+  const input = document.getElementById('bwInput');
+  const val = parseFloat(input ? input.value : '');
+  if(!val || val<=0){ showToast('Digita um peso válido'); return; }
+  try{
+    const created = await api('/api/bodyweight', { method:'POST', body: JSON.stringify({ weight: val, date: new Date().toISOString() }) });
+    data.bodyweight.push(created);
+    render();
+    showToast('Peso registrado! ⚖️');
+  }catch(e){
+    showToast('Não consegui salvar no servidor 😕');
+  }
+}
+window.addBodyweight = addBodyweight;
+
+async function deleteBodyweight(id){
+  try{
+    await api(`/api/bodyweight/${id}`, { method:'DELETE' });
+    data.bodyweight = data.bodyweight.filter(b=>b.id!==id);
+    render();
+    showToast('Registro apagado');
+  }catch(e){
+    showToast('Não consegui apagar no servidor 😕');
+  }
+}
+window.deleteBodyweight = deleteBodyweight;
+
+// ---------- MODALS ----------
+function closeModal(){ modal = null; render(); }
+window.closeModal = closeModal;
+
+function renderModal(){
+  const div = document.createElement('div');
+  div.className = 'modal-backdrop';
+  div.onclick = (e)=>{ if(e.target===div) closeModal(); };
+
+  let inner = '';
+  if(modal.type==='startPicker'){
+    inner = `
+      <h3>Começar treino</h3>
+      <button class="btn btn-secondary" style="margin-bottom:10px;" onclick="startWorkout(null)">🆓 Treino livre</button>
+      ${data.routines.length? data.routines.map(r=>`
+        <div class="list-item" onclick="startWorkout('${r.id}')">
+          <div>
+            <div class="li-title">${escapeHtml(r.name)}</div>
+            <div class="li-sub">${r.exercises.length} exercícios</div>
+          </div>
+          <div class="chev">›</div>
+        </div>
+      `).join('') : `<div style="color:var(--text-muted); font-size:13.5px; padding:8px 0;">Você ainda não tem rotinas salvas.</div>`}
+      <div style="height:6px"></div>
+      <button class="btn-ghost" onclick="closeModal()" style="width:100%;">Cancelar</button>
+    `;
+  } else if(modal.type==='routineEdit'){
+    inner = `
+      <h3>${modal.editId? 'Editar rotina':'Nova rotina'}</h3>
+      <label>Nome da rotina</label>
+      <input id="routineNameInput" placeholder="Ex: Treino de perna" value="${escapeHtml(modal.name)}">
+      <label>Exercícios</label>
+      <button class="btn btn-secondary btn-sm" style="width:100%; margin-bottom:8px;" onclick="openExercisePicker('routine')">📚 Escolher da biblioteca</button>
+      <div style="display:flex; gap:8px;">
+        <input id="newExerciseInput" placeholder="Ex: Agachamento" onkeydown="if(event.key==='Enter'){event.preventDefault();addExerciseToEditor();}">
+        <button class="btn btn-primary btn-sm" style="width:auto; white-space:nowrap;" onclick="addExerciseToEditor()">+ Add</button>
+      </div>
+      <div class="exercise-tag-list">
+        ${modal.exercises.map((e,idx)=>`
+          <div class="exercise-tag"><span>${escapeHtml(e.name)}</span><span class="remove-x" onclick="removeExerciseFromEditor(${idx})">✕</span></div>
+        `).join('')}
+      </div>
+      <div style="height:16px"></div>
+      <button class="btn btn-primary" onclick="saveRoutine()">Salvar rotina</button>
+      <div style="height:8px"></div>
+      <button class="btn-ghost" style="width:100%;" onclick="closeModal()">Cancelar</button>
+    `;
+  } else if(modal.type==='routineView'){
+    const r = modal.routine;
+    inner = `
+      <h3>${escapeHtml(r.name)}</h3>
+      <div class="card" style="box-shadow:none;">
+        ${r.exercises.map(e=>`<div class="list-item"><div class="ex-photo-thumb ex-photo-thumb-sm ${data.exercisePhotos[e.name]?'has-photo':''}" style="margin-right:10px; cursor:default; ${photoStyleFor(e.name)}">${data.exercisePhotos[e.name]?'':'📷'}</div><div class="li-title">${escapeHtml(e.name)}</div></div>`).join('')}
+      </div>
+      <div style="height:14px"></div>
+      <button class="btn btn-primary" onclick="startWorkout('${r.id}')">Iniciar esse treino</button>
+      <div style="height:8px"></div>
+      <div class="btn-block-row">
+        <button class="btn btn-secondary" onclick="openRoutineEditor(data.routines.find(x=>x.id==='${r.id}'))">Editar</button>
+        <button class="btn-danger-ghost" onclick="deleteRoutine('${r.id}')">Excluir</button>
+      </div>
+    `;
+  } else if(modal.type==='historyDetail'){
+    const h = modal.workout;
+    inner = `
+      <h3>${escapeHtml(h.name)}</h3>
+      <div class="section-sub" style="margin-top:-10px;">${fmtDate(h.date)}</div>
+      ${h.note ? `<div class="section-sub" style="margin-top:-8px;">📝 ${escapeHtml(h.note)}</div>` : ''}
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num stat-num-sm">${fmtDurationShort(h.durationSeconds) || '-'}</div><div class="stat-label">Duração</div></div>
+        <div class="stat-box"><div class="stat-num stat-num-sm">${(h.volume!=null? h.volume : workoutVolume(h.exercises)).toLocaleString('pt-BR')}kg</div><div class="stat-label">Volume</div></div>
+      </div>
+      ${h.exercises.map(e=>`
+        <div style="margin-bottom:12px;">
+          <div style="font-weight:800; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+            ${escapeHtml(e.name)}${e.supersetGroup? `<span class="superset-chip">🔗 ${e.supersetGroup}</span>`:''}
+          </div>
+          ${e.note ? `<div class="ex-last-time" style="margin-bottom:4px;">📝 ${escapeHtml(e.note)}</div>` : ''}
+          ${e.sets.map((s,i)=>`<div style="font-size:13.5px; color:var(--text-muted); padding:3px 0;">${(s.type&&s.type!=='normal')?`<b class="${setTypeClass(s.type)}">${setTypeLabel(s.type,i)}</b> · `:`Série ${i+1}: `}<b style="color:var(--text);">${s.weight||0}kg</b> × <b style="color:var(--text);">${s.reps||0}</b> reps${s.rpe?` · RPE <b style="color:var(--text);">${s.rpe}</b>`:''}</div>`).join('')}
+        </div>
+      `).join('')}
+      <button class="btn btn-secondary" style="width:100%;" onclick="duplicateAsRoutine('${h.id}')">📋 Salvar como rotina</button>
+      <div style="height:8px"></div>
+      <button class="btn-danger-ghost" style="width:100%;" onclick="deleteHistoryEntry('${h.id}')">Excluir treino</button>
+      <button class="btn-ghost" style="width:100%;" onclick="closeModal()">Fechar</button>
+    `;
+  } else if(modal.type==='dayList'){
+    inner = `
+      <h3>${modal.dateLabel}</h3>
+      ${modal.entries.map(h=>`
+        <div class="list-item" onclick="viewHistoryDetail('${h.id}')">
+          <div>
+            <div class="li-title">${escapeHtml(h.name)}</div>
+            <div class="li-sub">${h.exercises.length} exercícios · ${totalSets(h)} séries</div>
+          </div>
+          <div class="chev">›</div>
+        </div>
+      `).join('')}
+      <button class="btn-ghost" style="width:100%;" onclick="closeModal()">Fechar</button>
+    `;
+  } else if(modal.type==='exercisePicker'){
+    if(!modal.group){
+      inner = `
+        <h3>Escolher exercício</h3>
+        <div class="pill-row">
+          ${Object.keys(EXERCISE_LIBRARY).map(g=>`<div class="pill" onclick="pickLibraryGroup('${g}')">${g}</div>`).join('')}
+        </div>
+        <label>Ou digite um nome personalizado</label>
+        <div style="display:flex; gap:8px;">
+          <input id="customExerciseInput" placeholder="Ex: Remada unilateral" onkeydown="if(event.key==='Enter'){event.preventDefault();pickCustomExercise();}">
+          <button class="btn btn-primary btn-sm" style="width:auto; white-space:nowrap;" onclick="pickCustomExercise()">+ Add</button>
+        </div>
+        <div style="height:8px"></div>
+        <button class="btn-ghost" style="width:100%;" onclick="closeExercisePicker()">Cancelar</button>
+      `;
+    } else {
+      const list = EXERCISE_LIBRARY[modal.group] || [];
+      inner = `
+        <h3>${escapeHtml(modal.group)}</h3>
+        <div class="card exercise-library-list" style="box-shadow:none; margin-bottom:10px;">
+          ${list.map(n=>{
+            const hasPhoto = !!data.exercisePhotos[n];
+            return `
+            <div class="list-item">
+              <div style="position:relative;">
+                <div class="ex-photo-thumb ${hasPhoto?'has-photo':''}" onclick="event.stopPropagation(); triggerPhotoUpload('${encodeURIComponent(n)}')" style="${photoStyleFor(n)}">${hasPhoto?'':'📷'}</div>
+                ${hasPhoto? `<div style="position:absolute; top:-4px; right:-4px; width:17px; height:17px; border-radius:50%; background:var(--danger); color:#fff; font-size:10px; display:flex; align-items:center; justify-content:center; cursor:pointer;" onclick="event.stopPropagation(); deleteExercisePhoto('${encodeURIComponent(n)}')">✕</div>` : ''}
+              </div>
+              <div class="li-title" style="flex:1; margin-left:10px;" onclick="pickLibraryExercise('${encodeURIComponent(n)}')">${escapeHtml(n)}</div>
+              <div class="chev" onclick="pickLibraryExercise('${encodeURIComponent(n)}')">+</div>
+            </div>
+          `;}).join('')}
+        </div>
+        <button class="btn-ghost" style="width:100%;" onclick="backToLibraryGroups()">← Voltar aos grupos</button>
+      `;
+    }
+  } else if(modal.type==='warmupCalc'){
+    inner = `
+      <h3>🔥 Calculadora de aquecimento</h3>
+      <div class="section-sub" style="margin-top:-10px;">Séries antes de chegar no peso de trabalho</div>
+      <label>Peso de trabalho (kg)</label>
+      <input id="warmupWeight" type="number" inputmode="decimal" value="${modal.weight}" oninput="recalcWarmup()">
+      <div id="warmupResult" style="margin-top:14px;"></div>
+      <div style="height:6px"></div>
+      <button class="btn-ghost" style="width:100%;" onclick="closeModal()">Fechar</button>
+    `;
+  } else if(modal.type==='spotifySetup'){
+    const savedClientId = localStorage.getItem('spotify_client_id') || data.settings.spotifyClientId || '';
+    inner = spotifyConnected() ? `
+      <h3>🎧 Spotify</h3>
+      <div class="section-sub" style="margin-top:-10px;">Conectado à sua conta ✅</div>
+      <div class="section-sub" style="margin:0 0 14px;">O mini player aparece automaticamente durante o treino, controlando o que estiver tocando no seu Spotify.</div>
+      <button class="btn-danger-ghost" style="width:100%;" onclick="disconnectSpotify()">Desconectar</button>
+      <div style="height:8px"></div>
+      <button class="btn-ghost" style="width:100%;" onclick="closeModal()">Fechar</button>
+    ` : `
+      <h3>🎧 Conectar Spotify</h3>
+      <div class="section-sub" style="margin-top:-10px;">Precisa de uma conta Spotify Premium</div>
+      <div class="section-sub" style="margin:0 0 12px;">
+        1. Cria um app grátis em <b style="color:var(--text);">developer.spotify.com/dashboard</b><br>
+        2. Nos ajustes do app, adiciona esse Redirect URI: <b style="color:var(--text);">${SPOTIFY_REDIRECT_URI}</b><br>
+        3. Cola o Client ID aqui embaixo
+      </div>
+      <label style="margin-top:0;">Client ID</label>
+      <input id="spotifyClientIdInput" placeholder="Client ID do seu app Spotify" value="${escapeHtml(savedClientId)}">
+      <div style="height:10px"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="connectSpotify()">Conectar com Spotify</button>
+      <div style="height:8px"></div>
+      <button class="btn-ghost" style="width:100%;" onclick="closeModal()">Cancelar</button>
+    `;
+  } else if(modal.type==='spotifySearch'){
+    inner = `
+      <h3>🔍 Buscar música</h3>
+      <div class="section-sub" style="margin-top:-10px;">Adiciona direto na fila do seu Spotify</div>
+      <input id="spotifySearchInput" placeholder="Nome da música ou artista" onkeydown="if(event.key==='Enter'){event.preventDefault();spotifySearch();}">
+      <div style="height:8px"></div>
+      <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="spotifySearch()">Buscar</button>
+      <div id="spotifySearchResults" style="margin-top:10px;"></div>
+      <div style="height:8px"></div>
+      <button class="btn-ghost" style="width:100%;" onclick="closeModal()">Fechar</button>
+    `;
+  } else if(modal.type==='confirmCancel'){
+    inner = `
+      <h3>Cancelar treino?</h3>
+      <div class="section-sub" style="margin-top:-10px;">O que você registrou até agora vai se perder.</div>
+      <button class="btn-danger-ghost" style="width:100%; background:var(--danger); color:#fff; border-radius:14px; padding:14px;" onclick="cancelWorkoutConfirmed()">Sim, cancelar treino</button>
+      <div style="height:8px"></div>
+      <button class="btn-ghost" style="width:100%;" onclick="closeModal()">Voltar ao treino</button>
+    `;
+  }
+
+  div.innerHTML = `<div class="modal-sheet">${inner}</div>`;
+  document.getElementById('app').appendChild(div);
+}
+
+// expose for inline handlers that reference data.routines
+window.data = data;
+window.openRoutineEditor = openRoutineEditor;
+window.viewRoutine = viewRoutine;
+
+// ---------- INIT ----------
+(async function init(){
+  await loadData();
+  window.data = data;
+  await handleSpotifyRedirect();
+  render();
+})();
+</script>
+</body>
+</html>
